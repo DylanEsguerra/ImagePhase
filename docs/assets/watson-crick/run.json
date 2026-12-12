@@ -1,12 +1,14 @@
 {
   "width": 320,
   "height": 240,
-  "temperature": 1.35,
+  "temperature": 1.8,
+  "coupling": 1.5,
   "field_strength": 2.2,
   "sweeps": 18,
-  "seed": 4729,
+  "seed": 42,
   "threshold": 160,
-  "fps": 18,
+  "fps": 12,
+  "timeline_power": 2.4,
   "hold_frames": 24,
   "frame_attempts": [
     0,

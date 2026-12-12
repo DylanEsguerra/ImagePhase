@@ -20,6 +20,9 @@
 <main id="main" class="wrap detail">
   <a class="text-link" href="../../#portraits"><span aria-hidden="true">←</span> All portraits</a>
   <h1>Geoffrey West</h1>
+  <ul class="portrait-sources" aria-label="Wikipedia biographies">
+    <li><a href="https://en.wikipedia.org/wiki/Geoffrey_West">Geoffrey West on Wikipedia <span aria-hidden="true">↗</span></a></li>
+  </ul>
     <div class="pair">
     <figure>
       <figcaption>Original drawing</figcaption>
@@ -32,7 +35,7 @@
     <figure>
       <figcaption>Ising simulation</figcaption>
       <div class="plate simulation">
-        <video controls playsinline preload="none" poster="../../assets/geoffrey-west/settled.webp"
+        <video controls playsinline preload="none" poster="../../assets/geoffrey-west/initial.webp"
                width="960" height="1280"
                aria-label="Ising simulation of Geoffrey West, from random spins to the portrait"
                aria-describedby="geoffrey-west-motion">
@@ -44,18 +47,22 @@
     </figure>
   </div>
 
-  <p class="process-note">Compare the glasses with the hair and beard. The frames are thin lines surrounded by paper, while the beard gives neighboring spins a larger continuous patch of ink.</p>
     <details class="settings">
     <summary>Simulation settings</summary>
     <dl>
       <div><dt>Lattice</dt><dd>240 × 320</dd></div>
-      <div><dt>Temperature</dt><dd>1.35</dd></div>
+      <div><dt>Temperature</dt><dd>1.8</dd></div>
+      <div><dt>Neighbor coupling</dt><dd>1.5</dd></div>
       <div><dt>Field magnitude</dt><dd>2.2</dd></div>
       <div><dt>Monte Carlo sweeps</dt><dd>18</dd></div>
-      <div><dt>Seed</dt><dd>4417</dd></div>
+      <div><dt>Playback</dt><dd>12 fps</dd></div>
+      <div><dt>Seed</dt><dd>42</dd></div>
     </dl>
     <p>One sweep is as many flip attempts as there are lattice sites.</p>
-    <a href="../../assets/geoffrey-west/run.json">Download run settings</a>
+    <div class="settings-links">
+      <a href="../../assets/geoffrey-west/run.json">Download run settings</a>
+      <a href="https://en.wikipedia.org/wiki/Ising_model">Ising model on Wikipedia</a>
+    </div>
   </details>
 
   <nav class="portrait-nav" aria-label="Browse portraits">

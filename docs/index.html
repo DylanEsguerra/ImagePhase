@@ -39,7 +39,7 @@
     <figure>
       <figcaption>Ising simulation</figcaption>
       <div class="plate simulation">
-        <video controls playsinline preload="none" poster="./assets/robert-may/settled.webp"
+        <video controls playsinline preload="none" poster="./assets/robert-may/initial.webp"
                width="960" height="1280"
                aria-label="Ising simulation of Robert May, from random spins to the portrait"
                aria-describedby="robert-may-motion">
@@ -55,13 +55,18 @@
     <summary>Simulation settings</summary>
     <dl>
       <div><dt>Lattice</dt><dd>240 × 320</dd></div>
-      <div><dt>Temperature</dt><dd>1.35</dd></div>
+      <div><dt>Temperature</dt><dd>1.8</dd></div>
+      <div><dt>Neighbor coupling</dt><dd>1.5</dd></div>
       <div><dt>Field magnitude</dt><dd>2.2</dd></div>
       <div><dt>Monte Carlo sweeps</dt><dd>18</dd></div>
-      <div><dt>Seed</dt><dd>2181</dd></div>
+      <div><dt>Playback</dt><dd>12 fps</dd></div>
+      <div><dt>Seed</dt><dd>42</dd></div>
     </dl>
     <p>One sweep is as many flip attempts as there are lattice sites.</p>
-    <a href="./assets/robert-may/run.json">Download run settings</a>
+    <div class="settings-links">
+      <a href="./assets/robert-may/run.json">Download run settings</a>
+      <a href="https://en.wikipedia.org/wiki/Ising_model">Ising model on Wikipedia</a>
+    </div>
   </details>
 
   </section>
@@ -177,6 +182,15 @@
     <div>
       <p>Each drawing becomes a map of the local magnetic field. A dark mark favors a dark spin and the paper favors a light spin. Each spin also tends to agree with its four neighbors, so groups of like spins form as the portrait emerges.</p>
       <p>The simulation starts with random spins and tries to flip one site at a time. It always accepts a flip that leaves the energy unchanged or lowers it. A flip that raises the energy can still happen, and becomes more likely as the temperature rises.</p>
+      <p><a href="https://en.wikipedia.org/wiki/Ising_model">Ising model on Wikipedia</a></p>
+      <section class="references" aria-labelledby="references-title">
+        <h3 id="references-title">References</h3>
+        <ul>
+          <li>Siana Halim. <a href="https://jurnalinformatika.petra.ac.id/index.php/inf/article/view/16776/0">Modified Ising Model for Generating Binary Images</a>. <cite>Jurnal Informatika</cite> 8(2), 115–118 (2007).</li>
+          <li>Luke Polson. <a href="https://github.com/lukepolson/youtube_channel/blob/main/Python%20Metaphysics%20Series/vid14.ipynb">Ising model simulation notebook</a>. <cite>Python Metaphysics Series</cite>, GitHub.</li>
+          <li>Yannick Meurice. <a href="https://doi.org/10.1119/10.0006525">Making Digital Aquatint with the Ising Model</a>. <cite>American Journal of Physics</cite> 90(2), 87–92 (2022).</li>
+        </ul>
+      </section>
     </div>
   </section>
 </main>

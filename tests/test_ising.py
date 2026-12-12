@@ -11,13 +11,15 @@ class IsingTests(unittest.TestCase):
         for shape in [(5, 7), (2, 3)]:
             spins = rng.choice([-1, 1], size=shape)
             for field in [np.zeros(shape), rng.normal(size=shape)]:
-                sim = IsingSimulation(spins, field, temperature=1, rng=rng)
-                for row, col in np.ndindex(shape):
-                    with self.subTest(shape=shape, row=row, col=col):
-                        flipped = spins.copy()
-                        flipped[row, col] *= -1
-                        expected = total_energy(flipped, field) - total_energy(spins, field)
-                        self.assertAlmostEqual(sim.energy_change(row, col), expected)
+                for coupling in (0, 1, 2.5):
+                    sim = IsingSimulation(spins, field, temperature=1, rng=rng, coupling=coupling)
+                    before = total_energy(spins, field, coupling=coupling)
+                    for row, col in np.ndindex(shape):
+                        with self.subTest(shape=shape, row=row, col=col, coupling=coupling):
+                            flipped = spins.copy()
+                            flipped[row, col] *= -1
+                            after = total_energy(flipped, field, coupling=coupling)
+                            self.assertAlmostEqual(sim.energy_change(row, col), after - before)
 
     def test_seeded_trajectory_is_independent_of_frame_spacing(self):
         field = np.full((8, 12), 1.8)

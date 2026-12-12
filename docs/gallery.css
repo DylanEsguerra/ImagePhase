@@ -61,6 +61,7 @@ h1 { font-size: clamp(3rem, 8.7vw, 7.15rem); letter-spacing: -.075em; }
 .settings dt { font-weight: 650; }
 .settings dd { margin: 0; font-variant-numeric: tabular-nums; }
 .settings p { margin-bottom: .35rem; }
+.settings-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 
 .collection { margin-top: clamp(3.25rem, 8vw, 7rem); }
 .catalog { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.7rem clamp(.85rem, 2.5vw, 1.85rem); }
@@ -80,10 +81,17 @@ h1 { font-size: clamp(3rem, 8.7vw, 7.15rem); letter-spacing: -.075em; }
 }
 .method p { max-width: 56ch; }
 .method p + p { margin-top: .85rem; }
+.references { max-width: 56ch; margin-top: 1.5rem; border-top: 1px solid var(--rule); font-size: .9rem; }
+.references h3 { margin: .8rem 0 .5rem; font: 1.35rem/1.2 var(--serif); }
+.references ul { list-style: none; margin: 0; padding: 0; }
+.references li + li { margin-top: .55rem; }
 .site-footer { padding-block: 1.05rem 2rem; border-top: 1px solid var(--rule); color: var(--secondary); }
 .detail { padding-block: clamp(2rem, 5vw, 4rem) 3rem; }
-.detail h1 { margin-block: .7rem 1.7rem; font-size: clamp(2.8rem, 7vw, 5.4rem); }
-.process-note { max-width: 65ch; margin-top: 1rem; color: var(--secondary); }
+.detail h1 { margin-block: .7rem .65rem; font-size: clamp(2.8rem, 7vw, 5.4rem); }
+.portrait-sources {
+  display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; list-style: none;
+  margin: 0 0 1.5rem; padding: 0; font-size: .85rem;
+}
 .portrait-nav { display: flex; flex-wrap: wrap; gap: .75rem 1rem; padding-top: 1rem; font-size: .9rem; }
 .next { margin-left: auto; text-align: right; }
 
