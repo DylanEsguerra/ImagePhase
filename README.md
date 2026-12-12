@@ -1,10 +1,10 @@
 # ImagePhase
 
-ImagePhase pairs Dylan Esguerra’s ink drawings with Ising simulations driven by the drawings. The static gallery is in [`docs/`](docs/index.html), with Robert May and Richard Feynman leading the collection. [PLAN.md](PLAN.md) describes the original build plan.
+ImagePhase pairs Dylan Esguerra’s ink drawings with Ising simulations driven by the drawings. The static gallery is in [`docs/`](docs/index.html), with Robert May and Richard Feynman leading the collection.
 
 ## Gallery and offline renderer
 
-Serve the finished files locally with `python -m http.server 8000 --directory docs`.
+From a fresh clone, serve the included gallery with `python3 -m http.server 8000 --directory docs` and visit [localhost:8000](http://localhost:8000/). Python 3 is all you need to view the included pages and media.
 
 To rebuild the media, use Python 3.12 and install the gallery dependencies. Install a current [FFmpeg build](https://ffmpeg.org/download.html) with the `libx264` encoder available on your `PATH`. Check with `ffmpeg -version` and `ffmpeg -h encoder=libx264`. Place the original JPEGs named in [portraits.json](portraits.json) at the repo root. The raw photos are local inputs. The published drawings are cleaned, metadata-free WebP exports.
 

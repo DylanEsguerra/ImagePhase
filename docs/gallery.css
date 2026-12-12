@@ -35,17 +35,18 @@ img, video { display: block; width: 100%; height: auto; }
 .site-header nav a { color: var(--ink); }
 
 .cover {
-  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr);
-  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.25fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start;
   padding-block: clamp(2rem, 5vw, 4.5rem);
 }
 .intro { border-left: .22rem solid var(--accent); padding-left: clamp(1rem, 2vw, 1.65rem); }
 h1 { font-size: clamp(3rem, 5.6vw, 5.3rem); letter-spacing: -.047em; }
+.intro h1 { font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.12; text-wrap: balance; }
 .intro em { color: var(--accent); font-weight: normal; }
 .deck { margin-top: 1.25rem; max-width: 35ch; font: 1.25rem/1.55 var(--serif); }
 .byline { margin-block: 1.15rem .8rem; color: var(--secondary); font-size: .95rem; }
 .featured .section-heading { border-top: 0; padding: 0 0 1rem; }
-.featured h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.featured h2 { font-size: clamp(1.55rem, 2.2vw, 2.1rem); }
 .biographies { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .95rem; }
 .biographies a, .portrait-sources a { display: inline-block; padding-block: .18rem; }
 .section-heading {
@@ -61,6 +62,7 @@ h1 { font-size: clamp(3rem, 5.6vw, 5.3rem); letter-spacing: -.047em; }
   letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
 }
 .plate { background: var(--mat); border: 1px solid var(--rule); padding: clamp(.35rem, 1.35vw, 1rem); }
+.featured .plate { padding: clamp(.25rem, .7vw, .55rem); }
 .plate img, .plate video { background: #efebe1; }
 .settings { margin: .9rem 0 0; padding-block: .75rem; border-bottom: 1px solid var(--rule); color: var(--secondary); font-size: .95rem; }
 .settings summary { color: var(--accent); width: fit-content; cursor: pointer; font-weight: 650; }
@@ -104,7 +106,7 @@ h1 { font-size: clamp(3rem, 5.6vw, 5.3rem); letter-spacing: -.047em; }
 
 @media (max-width: 58rem) {
   .cover { grid-template-columns: 1fr; }
-  .intro h1 { max-width: 16ch; }
+  .intro h1 { max-width: 25ch; }
   .deck { max-width: 48ch; }
 }
 
