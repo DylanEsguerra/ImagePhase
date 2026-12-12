@@ -3,10 +3,10 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-import imageio_ffmpeg
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
@@ -45,11 +45,11 @@ def prepare_artwork(portrait, size):
     return drawing
 
 
-def write_media(destination, frames, size, fps):
+def write_media(destination, frames, size, fps, encoder_path):
     width, height = size
     filter_chain = f"scale={width * 4}:{height * 4}:flags=neighbor,format=yuv420p"
     command = [
-        imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
+        encoder_path, "-hide_banner", "-loglevel", "error", "-y",
         "-f", "rawvideo", "-pixel_format", "rgb24", "-video_size", f"{width}x{height}",
         "-framerate", str(fps), "-i", "pipe:0", "-an", "-vf", filter_chain,
         "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-movflags", "+faststart",
@@ -74,7 +74,7 @@ def write_media(destination, frames, size, fps):
     poster.save(destination / "initial.webp", lossless=True)
 
 
-def render_portrait(portrait, output, args):
+def render_portrait(portrait, output, args, encoder_path):
     landscape = portrait.get("landscape", False)
     size = (args.height, args.width) if landscape else (args.width, args.height)
     display_size = (1280, 960) if landscape else (960, 1280)
@@ -110,7 +110,7 @@ def render_portrait(portrait, output, args):
         drawing.resize(tuple(edge // 2 for edge in display_size), Image.Resampling.LANCZOS).save(
             staged / "drawing-small.webp", quality=85, method=6
         )
-        write_media(staged, simulation.frames(checkpoints), size, args.fps)
+        write_media(staged, simulation.frames(checkpoints), size, args.fps, encoder_path)
         (staged / "run.json").write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
         for artifact in staged.iterdir():
             artifact.replace(assets / artifact.name)
@@ -188,8 +188,13 @@ def main():
     else:
         selected = portraits
     if not args.site_only:
+        # Use the installed encoder so FFmpeg can receive security updates
+        # independently of the Python dependencies.
+        encoder_path = shutil.which("ffmpeg")
+        if encoder_path is None:
+            parser.error("Install a current FFmpeg build with libx264 and add it to PATH.")
         for portrait in selected:
-            render_portrait(portrait, args.output, args)
+            render_portrait(portrait, args.output, args, encoder_path)
     if not args.media_only:
         build_site(args.output, portraits)
 
