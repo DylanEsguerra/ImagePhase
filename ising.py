@@ -1,8 +1,8 @@
 """Random-site Metropolis dynamics on a periodic, rectangular lattice.
 
 A spin is a value of -1 or +1. The energy is
-H = -J Σ_(i,j) s_i s_j - Σ_i h_i s_i, with J = 1 and each bond counted once.
-The first term favors agreement between neighbors. The second favors
+H = -J Σ_(i,j) s_i s_j - Σ_i h_i s_i, with each bond counted once.
+For J > 0, the first term favors agreement between neighbors. The second favors
 agreement with the sign of the field h_i, which the gallery gets from ink
 and paper. Temperature is given in units where Boltzmann's constant is 1.
 """
@@ -12,15 +12,15 @@ import math
 import numpy as np
 
 
-def total_energy(spins, field):
-    """Count each right and down bond once, with coupling J = 1."""
+def total_energy(spins, field, *, coupling=1.0):
+    """Count each right and down bond once, weighted by the coupling J."""
     spins = np.asarray(spins, dtype=np.int64)
     bonds = np.roll(spins, -1, axis=0) + np.roll(spins, -1, axis=1)
-    return -np.sum(spins * bonds) - np.sum(spins * field)
+    return -coupling * np.sum(spins * bonds) - np.sum(spins * field)
 
 
 class IsingSimulation:
-    def __init__(self, spins, field, temperature, rng):
+    def __init__(self, spins, field, temperature, rng, *, coupling=1.0):
         spins = np.asarray(spins)
         field = np.asarray(field, dtype=float)
         if spins.ndim != 2 or min(spins.shape) < 2 or spins.shape != field.shape:
@@ -29,9 +29,12 @@ class IsingSimulation:
             raise ValueError("Spins must be ±1 and field values must be finite.")
         if not math.isfinite(temperature) or temperature < 0:
             raise ValueError("Temperature must be finite and nonnegative.")
+        if not math.isfinite(coupling) or coupling < 0:
+            raise ValueError("Coupling must be finite and nonnegative.")
         self.shape = spins.shape
         self.rng = rng
         self.temperature = temperature
+        self.coupling = coupling
         self.attempts = 0
         self._spins = spins.tolist()
         self._field = field.tolist()
@@ -43,12 +46,12 @@ class IsingSimulation:
         self._right = [(col + 1) % width for col in range(width)]
 
     @classmethod
-    def random(cls, field, temperature, *, seed=None, spin_up_probability=0.5):
+    def random(cls, field, temperature, *, seed=None, spin_up_probability=0.5, coupling=1.0):
         if not 0 <= spin_up_probability <= 1:
             raise ValueError("Spin-up probability must be between 0 and 1.")
         rng = np.random.default_rng(seed)
         spins = np.where(rng.random(np.shape(field)) < spin_up_probability, 1, -1)
-        return cls(spins, field, temperature, rng)
+        return cls(spins, field, temperature, rng, coupling=coupling)
 
     def energy_change(self, row, col):
         spins = self._spins
@@ -58,7 +61,8 @@ class IsingSimulation:
         )
         # Flipping s_i reverses the sign of its four bond terms and its
         # field term. All other terms cancel when we compute H_after - H_before.
-        return 2 * spins[row][col] * (neighbors + self._field[row][col])
+        # J weights neighbor agreement. h_i is the signed bias from the drawing.
+        return 2 * spins[row][col] * (self.coupling * neighbors + self._field[row][col])
 
     def advance(self, attempts):
         """Attempt flips at sites sampled uniformly with replacement."""

@@ -18,7 +18,7 @@
     <figure>
       <figcaption>Ising simulation</figcaption>
       <div class="plate simulation">
-        <video controls playsinline preload="none" poster="{{ assets }}settled.webp"
+        <video controls playsinline preload="none" poster="{{ assets }}initial.webp"
                width="{{ portrait.run.width * 4 }}" height="{{ portrait.run.height * 4 }}"
                aria-label="Ising simulation of {{ portrait.name }}, from random spins to the portrait"
                aria-describedby="{{ portrait.slug }}-motion">
@@ -37,11 +37,16 @@
     <dl>
       <div><dt>Lattice</dt><dd>{{ portrait.run.width }} × {{ portrait.run.height }}</dd></div>
       <div><dt>Temperature</dt><dd>{{ portrait.run.temperature }}</dd></div>
+      <div><dt>Neighbor coupling</dt><dd>{{ portrait.run.coupling }}</dd></div>
       <div><dt>Field magnitude</dt><dd>{{ portrait.run.field_strength }}</dd></div>
       <div><dt>Monte Carlo sweeps</dt><dd>{{ portrait.run.sweeps }}</dd></div>
+      <div><dt>Playback</dt><dd>{{ portrait.run.fps }} fps</dd></div>
       <div><dt>Seed</dt><dd>{{ portrait.run.seed }}</dd></div>
     </dl>
     <p>One sweep is as many flip attempts as there are lattice sites.</p>
-    <a href="{{ root }}assets/{{ portrait.slug }}/run.json">Download run settings</a>
+    <div class="settings-links">
+      <a href="{{ root }}assets/{{ portrait.slug }}/run.json">Download run settings</a>
+      <a href="https://en.wikipedia.org/wiki/Ising_model">Ising model on Wikipedia</a>
+    </div>
   </details>
 {% endmacro %}

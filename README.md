@@ -17,6 +17,30 @@ python gallery.py
 
 Render selected portraits with `python gallery.py --media-only robert-may richard-feynman`. Add `--output .build/preview` to compare settings away from the gallery, or run `python gallery.py --site-only` to refresh the HTML with the existing media. The grayscale PNGs and binary field previews are in `.build/rasters/`. Each published `run.json` records the seed, parameters, and attempted flip count for each video frame before the final hold.
 
+### Tuning an Ising run
+
+From the gallery environment above, render two versions of Robert May into separate folders. This example changes the drawing's influence while holding the seed and other settings fixed.
+
+```sh
+python gallery.py --media-only --output .build/may-baseline robert-may
+python gallery.py --media-only --output .build/may-weaker-field --field-strength 1.4 robert-may
+```
+
+Open `assets/robert-may/emergence.mp4` inside each output folder. The video starts from the same random lattice in both runs. Change one flag at a time to see its effect.
+
+| Control | Gallery default | What to try |
+| --- | ---: | --- |
+| `--width`, `--height` | 240 × 320 | Use `--width 120 --height 160` for 19,200 spins instead of 76,800. Larger lattices preserve finer strokes and take more work per sweep. The landscape drawings swap width and height. |
+| `--coupling` | 1.5 | Try 2.0 to favor larger patches of matching spins relative to the drawing. Set it to 0 to see the effect of the field alone. |
+| `--field-strength` | 2.2 | Lower it to give neighbors more influence. Set it to 0 to watch spins order without a bias from the drawing. |
+| `--temperature` | 1.8 | Higher values make energy-increasing flips more likely, so the image can keep flickering. At 0, only flips that keep or lower the energy are accepted. |
+| `--seed` | 42 | Try `--seed 43` for a different starting lattice and sequence of proposals and random draws. Reuse a seed to compare settings on the same lattice dimensions. |
+| `--sweeps` | 18 | Increase to run the model further. One sweep means as many flip attempts as there are spins. More sweeps pack more simulation time into the same number of video frames. |
+| `--fps` | 12 | Use `--fps 18` for faster playback of the same captured frames. This changes the clip from 12.5 seconds to about 8.3 seconds. |
+| `--timeline-power` | 2.4 | Use 1 to space frames evenly in simulation time. Larger values give the opening noise and early changes more screen time while ending at the same sweep. |
+
+For each proposed flip, the energy change is `ΔE = 2 sᵢ (J ∑ sⱼ + hᵢ)`. The sum runs over the four neighbors. `J` is the coupling. The drawing sets `hᵢ` to the negative field strength for ink and the positive field strength for paper. A flip with positive `ΔE` is accepted with probability `exp(-ΔE/T)` at temperature `T > 0`. The balance between coupling, field strength, and temperature determines how much the spins follow their neighbors, the drawing, or thermal fluctuations.
+
 Read [ising.py](ising.py) for the Hamiltonian, local energy change, and Metropolis rule. Read [gallery.py](gallery.py) for the image-to-field conversion and frame sampling. Run `python -m unittest discover -s tests` to check the simulation.
 
 To publish, commit the generated `docs/` files and configure GitHub Pages to deploy from the repository’s publishing branch and `/docs`. Asset links are relative and work under a project subpath such as `/ImagePhase/`.
