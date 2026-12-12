@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "robert-may", "name": "Robert May", "source": "RobertMay.jpeg",
+    "crop": [0.075, 0.053, 0.913, 0.924], "seed": 2181,
+    "alt": "Ink portrait of Robert May with curly hair, a dark jacket, and his name handwritten at the lower right.",
+    "note": "Watch the curls and the dark edge of the jacket. They become recognizable while much of the paper is still speckled with unsettled spins."
+  },
+  {
+    "slug": "richard-feynman", "name": "Richard Feynman", "source": "Feynman.jpeg",
+    "rotation": 90, "crop": [0.085, 0.045, 0.845, 0.933], "seed": 6211,
+    "alt": "Ink portrait of Richard Feynman with swept-back hair, a dark jacket, and a handwritten caption.",
+    "note": "The broad ink shapes in the swept-back hair and jacket give way to finer detail around the eyes and mouth."
+  },
+  {
+    "slug": "david-baker", "name": "David Baker", "source": "DavidBaker.jpeg",
+    "crop": [0.049, 0.063, 0.884, 1.0], "seed": 5521,
+    "alt": "Ink portrait of a smiling David Baker with spiked hair and an open collar.",
+    "note": "The loose strokes at the top of the head give the portrait its silhouette. Smaller patches define the smile and open collar."
+  },
+  {
+    "slug": "geoffrey-hinton", "name": "Geoffrey Hinton", "source": "GeoffreyHinton.jpeg",
+    "crop": [0.065, 0.055, 0.922, 0.973], "seed": 1297,
+    "alt": "Ink portrait of Geoffrey Hinton with parted hair and one half of his face in shadow.",
+    "note": "A broad shadow gives one side of the face a strong outline. On the lit side, a few isolated marks carry the expression."
+  },
+  {
+    "slug": "geoffrey-west", "name": "Geoffrey West", "source": "GeoffreyWest.jpeg",
+    "crop": [0.047, 0.019, 0.904, 0.981], "seed": 4417,
+    "alt": "Ink portrait of Geoffrey West with tousled hair, glasses, and a beard.",
+    "note": "Compare the glasses with the hair and beard. The frames are thin lines surrounded by paper, while the beard gives neighboring spins a larger continuous patch of ink."
+  },
+  {
+    "slug": "grace-hopper", "name": "Grace Hopper", "source": "GraceHopper.jpeg",
+    "crop": [0.038, 0.025, 0.953, 0.965], "seed": 2039,
+    "alt": "Ink portrait of Grace Hopper wearing her naval cap and round glasses.",
+    "note": "The dark brim of the naval cap is a single broad shape. Below it, the frames of the glasses and the small openings around the eyes make a finer pattern."
+  },
+  {
+    "slug": "hodgkin-huxley", "name": "Alan Hodgkin & Andrew Huxley", "source": "HodghinHuxley.jpeg",
+    "rotation": -90, "crop": [0.0, 0.071, 0.948, 0.918], "landscape": true, "seed": 8641,
+    "alt": "Side-by-side ink portraits of Alan Hodgkin and Andrew Huxley, with small diagrams under Huxley.",
+    "note": "Both faces evolve on the same wide lattice. The handwritten labels and small ink diagrams show how marks the width of a few cells come through."
+  },
+  {
+    "slug": "john-von-neumann", "name": "John von Neumann", "source": "JonVonNeuman.jpeg",
+    "crop": [0.023, 0.022, 0.98, 0.974], "seed": 6803,
+    "alt": "Ink portrait of John von Neumann in a tie, with dark brush strokes around his face and suit.",
+    "note": "The jacket forms a broad dark region. Thin streaks of paper through the hair and jacket remain visible in the drawing and are simplified on the lattice."
+  },
+  {
+    "slug": "edward-lorenz", "name": "Edward Lorenz", "source": "Lorenz.jpeg",
+    "crop": [0.119, 0.024, 0.98, 0.97], "seed": 1579,
+    "alt": "Ink portrait of Edward Lorenz with a small hand-drawn Lorenz attractor beside his name.",
+    "note": "Beside the portrait is a small drawing of the Lorenz attractor. Its thin loops are a useful comparison with the much heavier marks in the face."
+  },
+  {
+    "slug": "watson-crick", "name": "James Watson & Francis Crick", "source": "WatsonKrick.jpeg",
+    "crop": [0.038, 0.038, 0.975, 0.992], "landscape": true, "seed": 4729,
+    "alt": "Ink portraits of James Watson and Francis Crick with their handwritten names and a small DNA helix between them.",
+    "note": "The two faces share a wide lattice. A tiny double helix at the bottom puts the scale of the original pen marks in view."
+  }
+]

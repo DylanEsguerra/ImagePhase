@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ink portraits by Dylan Esguerra, paired with Ising simulations driven by the drawings.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Robert May · ImagePhase</title>
+  <link rel="stylesheet" href="../../gallery.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="../../">ImagePhase<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#portraits">Portraits</a>
+      <a href="../../#method">Method</a>
+    </nav>
+  </header>
+<main id="main" class="wrap detail">
+  <a class="text-link" href="../../#portraits"><span aria-hidden="true">←</span> All portraits</a>
+  <h1>Robert May</h1>
+    <div class="pair">
+    <figure>
+      <figcaption>Original drawing</figcaption>
+      <div class="plate drawing">  <img src="../../assets/robert-may/drawing.webp"
+       srcset="../../assets/robert-may/drawing-small.webp 480w, ../../assets/robert-may/drawing.webp 960w"
+       sizes="(max-width: 44rem) 92vw, 46vw"
+       width="960" height="1280" alt="Ink portrait of Robert May with curly hair, a dark jacket, and his name handwritten at the lower right.">
+</div>
+    </figure>
+    <figure>
+      <figcaption>Ising simulation</figcaption>
+      <div class="plate simulation">
+        <video controls playsinline preload="none" poster="../../assets/robert-may/settled.webp"
+               width="960" height="1280"
+               aria-label="Ising simulation of Robert May, from random spins to the portrait"
+               aria-describedby="robert-may-motion">
+          <source src="../../assets/robert-may/emergence.mp4" type="video/mp4">
+          <a href="../../assets/robert-may/emergence.mp4">Download the simulation</a>
+        </video>
+      </div>
+      <p class="sr-only" id="robert-may-motion">Random black and light cells form patches that grow into the shapes of the ink drawing.</p>
+    </figure>
+  </div>
+
+  <p class="process-note">Watch the curls and the dark edge of the jacket. They become recognizable while much of the paper is still speckled with unsettled spins.</p>
+    <details class="settings">
+    <summary>Simulation settings</summary>
+    <dl>
+      <div><dt>Lattice</dt><dd>240 × 320</dd></div>
+      <div><dt>Temperature</dt><dd>1.35</dd></div>
+      <div><dt>Field magnitude</dt><dd>2.2</dd></div>
+      <div><dt>Monte Carlo sweeps</dt><dd>18</dd></div>
+      <div><dt>Seed</dt><dd>2181</dd></div>
+    </dl>
+    <p>One sweep is as many flip attempts as there are lattice sites.</p>
+    <a href="../../assets/robert-may/run.json">Download run settings</a>
+  </details>
+
+  <nav class="portrait-nav" aria-label="Browse portraits">
+<a class="next" href="../richard-feynman/">Richard Feynman →</a>  </nav>
+</main>
+  <footer class="site-footer wrap">
+    <span>Drawings &amp; simulations by Dylan Esguerra</span>
+    <a href="https://github.com/DylanEsguerra/ImagePhase">Source on GitHub ↗</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "artwork.html" import drawing, pair, settings %}
+{% block title %}ImagePhase · Portraits in a magnetic field{% endblock %}
+{% block content %}
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">Portraits in a<br>magnetic field</h1>
+    <p>Ink portraits by Dylan Esguerra, each paired with an Ising simulation. Press play to see the drawing emerge from a lattice of random spins.</p>
+  </section>
+  {% set featured = portraits[0] %}
+  <section class="featured" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <h2 id="featured-title">{{ featured.name }}</h2>
+      <a class="text-link" href="./portraits/{{ featured.slug }}/">Open portrait <span aria-hidden="true">↗</span></a>
+    </div>
+    {{ pair(featured, root) }}
+    {{ settings(featured, root) }}
+  </section>
+  <section class="collection" id="portraits" aria-labelledby="collection-title">
+    <div class="section-heading">
+      <h2 id="collection-title">The portrait collection</h2>
+    </div>
+    <ul class="catalog">
+      {% for portrait in portraits %}
+      <li>
+        <a class="catalog-card" href="./portraits/{{ portrait.slug }}/">
+          <div class="catalog-image">{{ drawing(portrait, root, lazy=true, decorative=true) }}</div>
+          <span class="catalog-label">{{ portrait.name }} <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="method" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How it works</h2>
+    <div>
+      <p>Each drawing becomes a map of the local magnetic field. A dark mark favors a dark spin and the paper favors a light spin. Each spin also tends to agree with its four neighbors, so groups of like spins form as the portrait emerges.</p>
+      <p>The simulation starts with random spins and tries to flip one site at a time. It always accepts a flip that leaves the energy unchanged or lowers it. A flip that raises the energy can still happen, and becomes more likely as the temperature rises.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

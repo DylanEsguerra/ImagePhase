@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ink portraits by Dylan Esguerra, paired with Ising simulations driven by the drawings.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Alan Hodgkin &amp; Andrew Huxley · ImagePhase</title>
+  <link rel="stylesheet" href="../../gallery.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="../../">ImagePhase<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#portraits">Portraits</a>
+      <a href="../../#method">Method</a>
+    </nav>
+  </header>
+<main id="main" class="wrap detail">
+  <a class="text-link" href="../../#portraits"><span aria-hidden="true">←</span> All portraits</a>
+  <h1>Alan Hodgkin &amp; Andrew Huxley</h1>
+    <div class="pair">
+    <figure>
+      <figcaption>Original drawing</figcaption>
+      <div class="plate drawing">  <img src="../../assets/hodgkin-huxley/drawing.webp"
+       srcset="../../assets/hodgkin-huxley/drawing-small.webp 640w, ../../assets/hodgkin-huxley/drawing.webp 1280w"
+       sizes="(max-width: 44rem) 92vw, 46vw"
+       width="1280" height="960" alt="Side-by-side ink portraits of Alan Hodgkin and Andrew Huxley, with small diagrams under Huxley.">
+</div>
+    </figure>
+    <figure>
+      <figcaption>Ising simulation</figcaption>
+      <div class="plate simulation">
+        <video controls playsinline preload="none" poster="../../assets/hodgkin-huxley/settled.webp"
+               width="1280" height="960"
+               aria-label="Ising simulation of Alan Hodgkin &amp; Andrew Huxley, from random spins to the portrait"
+               aria-describedby="hodgkin-huxley-motion">
+          <source src="../../assets/hodgkin-huxley/emergence.mp4" type="video/mp4">
+          <a href="../../assets/hodgkin-huxley/emergence.mp4">Download the simulation</a>
+        </video>
+      </div>
+      <p class="sr-only" id="hodgkin-huxley-motion">Random black and light cells form patches that grow into the shapes of the ink drawing.</p>
+    </figure>
+  </div>
+
+  <p class="process-note">Both faces evolve on the same wide lattice. The handwritten labels and small ink diagrams show how marks the width of a few cells come through.</p>
+    <details class="settings">
+    <summary>Simulation settings</summary>
+    <dl>
+      <div><dt>Lattice</dt><dd>320 × 240</dd></div>
+      <div><dt>Temperature</dt><dd>1.35</dd></div>
+      <div><dt>Field magnitude</dt><dd>2.2</dd></div>
+      <div><dt>Monte Carlo sweeps</dt><dd>18</dd></div>
+      <div><dt>Seed</dt><dd>8641</dd></div>
+    </dl>
+    <p>One sweep is as many flip attempts as there are lattice sites.</p>
+    <a href="../../assets/hodgkin-huxley/run.json">Download run settings</a>
+  </details>
+
+  <nav class="portrait-nav" aria-label="Browse portraits">
+<a href="../grace-hopper/">← Grace Hopper</a><a class="next" href="../john-von-neumann/">John von Neumann →</a>  </nav>
+</main>
+  <footer class="site-footer wrap">
+    <span>Drawings &amp; simulations by Dylan Esguerra</span>
+    <a href="https://github.com/DylanEsguerra/ImagePhase">Source on GitHub ↗</a>
+  </footer>
+</body>
+</html>

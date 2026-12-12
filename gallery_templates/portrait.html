@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "artwork.html" import pair, settings %}
+{% block title %}{{ portrait.name }} · ImagePhase{% endblock %}
+{% block content %}
+<main id="main" class="wrap detail">
+  <a class="text-link" href="{{ root }}#portraits"><span aria-hidden="true">←</span> All portraits</a>
+  <h1>{{ portrait.name }}</h1>
+  {{ pair(portrait, root) }}
+  <p class="process-note">{{ portrait.note }}</p>
+  {{ settings(portrait, root) }}
+  <nav class="portrait-nav" aria-label="Browse portraits">
+    {% if previous %}<a href="../{{ previous.slug }}/">← {{ previous.name }}</a>{% endif %}
+    {% if following %}<a class="next" href="../{{ following.slug }}/">{{ following.name }} →</a>{% endif %}
+  </nav>
+</main>
+{% endblock %}
