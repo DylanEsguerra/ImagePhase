@@ -1,0 +1,47 @@
+{% macro drawing(portrait, root, lazy=false, decorative=false) %}
+  {% set assets = root ~ 'assets/' ~ portrait.slug ~ '/' %}
+  {% set width = 1280 if portrait.landscape else 960 %}
+  {% set height = 960 if portrait.landscape else 1280 %}
+  <img src="{{ assets }}drawing.webp"
+       srcset="{{ assets }}drawing-small.webp {{ width // 2 }}w, {{ assets }}drawing.webp {{ width }}w"
+       sizes="{% if decorative %}(max-width: 36rem) 44vw, 32vw{% else %}(max-width: 44rem) 92vw, 46vw{% endif %}"
+       width="{{ width }}" height="{{ height }}"{% if lazy %} loading="lazy"{% endif %} alt="{{ '' if decorative else portrait.alt }}">
+{% endmacro %}
+
+{% macro pair(portrait, root) %}
+  {% set assets = root ~ 'assets/' ~ portrait.slug ~ '/' %}
+  <div class="pair">
+    <figure>
+      <figcaption>Original drawing</figcaption>
+      <div class="plate drawing">{{ drawing(portrait, root) }}</div>
+    </figure>
+    <figure>
+      <figcaption>Ising simulation</figcaption>
+      <div class="plate simulation">
+        <video controls playsinline preload="none" poster="{{ assets }}settled.webp"
+               width="{{ portrait.run.width * 4 }}" height="{{ portrait.run.height * 4 }}"
+               aria-label="Ising simulation of {{ portrait.name }}, from random spins to the portrait"
+               aria-describedby="{{ portrait.slug }}-motion">
+          <source src="{{ assets }}emergence.mp4" type="video/mp4">
+          <a href="{{ assets }}emergence.mp4">Download the simulation</a>
+        </video>
+      </div>
+      <p class="sr-only" id="{{ portrait.slug }}-motion">Random black and light cells form patches that grow into the shapes of the ink drawing.</p>
+    </figure>
+  </div>
+{% endmacro %}
+
+{% macro settings(portrait, root) %}
+  <details class="settings">
+    <summary>Simulation settings</summary>
+    <dl>
+      <div><dt>Lattice</dt><dd>{{ portrait.run.width }} × {{ portrait.run.height }}</dd></div>
+      <div><dt>Temperature</dt><dd>{{ portrait.run.temperature }}</dd></div>
+      <div><dt>Field magnitude</dt><dd>{{ portrait.run.field_strength }}</dd></div>
+      <div><dt>Monte Carlo sweeps</dt><dd>{{ portrait.run.sweeps }}</dd></div>
+      <div><dt>Seed</dt><dd>{{ portrait.run.seed }}</dd></div>
+    </dl>
+    <p>One sweep is as many flip attempts as there are lattice sites.</p>
+    <a href="{{ root }}assets/{{ portrait.slug }}/run.json">Download run settings</a>
+  </details>
+{% endmacro %}

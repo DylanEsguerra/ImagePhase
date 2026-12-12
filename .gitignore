@@ -1,6 +1,13 @@
 # Ignore files in the uploads folder
 flask_app/uploads/*
 
+# Local build tools, source rasters, and input photos
+.build/
+.venv/
+__pycache__/
+.DS_Store
+/*.jpeg
+
 # Ignore virtual env
 myenv/
 

@@ -1,4 +1,27 @@
-## ImagePhase - Ising Model Simulations with User-Uploaded Image-Based External Fields
+# ImagePhase
+
+ImagePhase pairs Dylan Esguerra’s ink drawings with Ising simulations driven by the drawings. The static gallery is in [`docs/`](docs/index.html), with Robert May and Richard Feynman leading the collection. [PLAN.md](PLAN.md) describes the original build plan.
+
+## Gallery and offline renderer
+
+Serve the finished files locally with `python -m http.server 8000 --directory docs`.
+
+To rebuild the media, use Python 3.12 and install the gallery dependencies. Place the original JPEGs named in [portraits.json](portraits.json) at the repo root. The raw photos are local inputs. The published drawings are cleaned, metadata-free WebP exports.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-gallery.txt
+python gallery.py
+```
+
+Render selected portraits with `python gallery.py --media-only robert-may richard-feynman`. Add `--output .build/preview` to compare settings away from the gallery, or run `python gallery.py --site-only` to refresh the HTML with the existing media. The grayscale PNGs and binary field previews are in `.build/rasters/`. Each published `run.json` records the seed, parameters, and attempted flip count for each video frame before the final hold.
+
+Read [ising.py](ising.py) for the Hamiltonian, local energy change, and Metropolis rule. Read [gallery.py](gallery.py) for the image-to-field conversion and frame sampling. Run `python -m unittest discover -s tests` to check the simulation.
+
+To publish, commit the generated `docs/` files and configure GitHub Pages to deploy from the repository’s publishing branch and `/docs`. Asset links are relative and work under a project subpath such as `/ImagePhase/`.
+
+## Original Flask demo
 
 This Flask app simulates the behavior of the Ising model over an external magnetic field of an uploaded image. The Ising model is the primary thermodynamic model used to understand phase transitions and describes the behavior of magnetic materials at a given temperature. In the Ising model, magnetic spins interact with their nearest neighbors and with an external magnetic field. Here, the external field is an image uploaded by the user. The result is an interesting visualization where the uploaded image seems to appear from the mist as the Ising model's spins align.
 

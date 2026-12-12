@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ink portraits by Dylan Esguerra, paired with Ising simulations driven by the drawings.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>{% block title %}ImagePhase{% endblock %}</title>
+  <link rel="stylesheet" href="{{ root }}gallery.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="{{ root }}">ImagePhase<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="{{ root }}#portraits">Portraits</a>
+      <a href="{{ root }}#method">Method</a>
+    </nav>
+  </header>
+  {% block content %}{% endblock %}
+  <footer class="site-footer wrap">
+    <span>Drawings &amp; simulations by Dylan Esguerra</span>
+    <a href="https://github.com/DylanEsguerra/ImagePhase">Source on GitHub ↗</a>
+  </footer>
+</body>
+</html>
