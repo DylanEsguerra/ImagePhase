@@ -6,11 +6,12 @@ ImagePhase pairs Dylan Esguerra’s ink drawings with Ising simulations driven b
 
 Serve the finished files locally with `python -m http.server 8000 --directory docs`.
 
-To rebuild the media, use Python 3.12 and install the gallery dependencies. Place the original JPEGs named in [portraits.json](portraits.json) at the repo root. The raw photos are local inputs. The published drawings are cleaned, metadata-free WebP exports.
+To rebuild the media, use Python 3.12 and install the gallery dependencies. Install a current [FFmpeg build](https://ffmpeg.org/download.html) with the `libx264` encoder available on your `PATH`. Check with `ffmpeg -version` and `ffmpeg -h encoder=libx264`. Place the original JPEGs named in [portraits.json](portraits.json) at the repo root. The raw photos are local inputs. The published drawings are cleaned, metadata-free WebP exports.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -r requirements-gallery.txt
 python gallery.py
 ```
@@ -92,7 +93,8 @@ This Flask app simulates the behavior of the Ising model over an external magnet
    
 2. **Install Required Packages:**
    ```bash
-   pip install -r requirements.txt
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
    ```
 
 3. **Run the Flask App:**
