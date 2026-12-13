@@ -198,7 +198,7 @@ def build_site(output, portraits):
         )
         (destination / "index.html").write_text(page, encoding="utf-8")
     (output / ".nojekyll").touch()
-    for name in ("gallery.css", "live.js", "live-worker.js"):
+    for name in ("gallery.css", "live.js", "live-worker.js", "comparison.js"):
         shutil.copyfile(ROOT / "gallery_templates" / name, output / name)
 
 

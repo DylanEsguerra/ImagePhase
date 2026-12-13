@@ -32,10 +32,10 @@ function initialize(message) {
       neighbors[index + 3] = row * width + (col + 1) % width;
     }
   }
-  reset(config.seed);
+  reset(config.seed, message.id);
 }
 
-function reset(seed) {
+function reset(seed, id) {
   spins = opening.slice();
   randomState = seed;
   currentStrength = 0;
@@ -44,7 +44,7 @@ function reset(seed) {
   fieldOn = false;
   attemptCredit = 0;
   lastTick = performance.now();
-  frame();
+  frame(id);
 }
 
 function advance(attempts, strength) {
@@ -71,10 +71,10 @@ function advance(attempts, strength) {
   }
 }
 
-function frame() {
+function frame(id) {
   const snapshot = spins.slice();
   postMessage({
-    snapshot, strength: currentStrength, fieldOn, target: targetStrength,
+    snapshot, strength: currentStrength, fieldOn, target: targetStrength, id,
   }, [snapshot.buffer]);
 }
 
@@ -86,21 +86,31 @@ function updateTarget() {
   targetStrength = target;
 }
 
+function batchSize() {
+  return Math.max(1, Math.round(spins.length / 20));
+}
+
+function advanceBatches(count) {
+  const batch = batchSize();
+  for (let i = 0; i < count; i++) {
+    const distance = targetStrength - currentStrength;
+    const step = rampPerSweep * batch / spins.length;
+    currentStrength = Math.abs(distance) <= step ? targetStrength : currentStrength + Math.sign(distance) * step;
+    advance(batch, currentStrength);
+  }
+}
+
 function tick() {
   const now = performance.now();
   // Limit catch-up after a stall. Step in fixed fractions of a sweep so
   // wall-clock jitter doesn't change the sequence of ramp strengths.
   attemptCredit += Math.min((now - lastTick) / 1000, 0.1) * config.speed * spins.length;
   lastTick = now;
-  const batch = Math.max(1, Math.round(spins.length / 20));
-  if (attemptCredit < batch) return;
-  while (attemptCredit >= batch) {
-    const distance = targetStrength - currentStrength;
-    const step = rampPerSweep * batch / spins.length;
-    currentStrength = Math.abs(distance) <= step ? targetStrength : currentStrength + Math.sign(distance) * step;
-    advance(batch, currentStrength);
-    attemptCredit -= batch;
-  }
+  const batch = batchSize();
+  const count = Math.floor(attemptCredit / batch);
+  if (!count) return;
+  advanceBatches(count);
+  attemptCredit -= batch * count;
   frame();
 }
 
@@ -125,7 +135,12 @@ self.onmessage = ({ data }) => {
       frame();
       break;
     case "reset":
-      reset(data.seed);
+      reset(data.seed, data.id);
+      break;
+    case "step":
+      // The comparison page advances all three workers by the same count.
+      advanceBatches(data.count);
+      frame(data.id);
       break;
   }
 };

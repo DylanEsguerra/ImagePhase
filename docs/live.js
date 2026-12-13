@@ -1,4 +1,4 @@
-async function readLattice(url, size) {
+export async function readLattice(url, size) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Lattice unavailable (${response.status})`);
   const bytes = await response.arrayBuffer();
@@ -6,6 +6,18 @@ async function readLattice(url, size) {
     throw new Error("Invalid lattice data");
   }
   return bytes;
+}
+
+export function drawLattice(context, pixels, snapshot) {
+  for (let site = 0; site < snapshot.length; site++) {
+    const offset = 4 * site;
+    const paper = snapshot[site] > 0;
+    pixels.data[offset] = paper ? 239 : 34;
+    pixels.data[offset + 1] = paper ? 235 : 33;
+    pixels.data[offset + 2] = paper ? 225 : 31;
+    pixels.data[offset + 3] = 255;
+  }
+  context.putImageData(pixels, 0, 0);
 }
 
 async function mount(figure) {
@@ -71,18 +83,10 @@ async function mount(figure) {
 
     worker.onmessage = ({ data }) => {
       const { snapshot, strength, fieldOn, target } = data;
-      for (let site = 0; site < snapshot.length; site++) {
-        const offset = 4 * site;
-        const paper = snapshot[site] > 0;
-        pixels.data[offset] = paper ? 239 : 34;
-        pixels.data[offset + 1] = paper ? 235 : 33;
-        pixels.data[offset + 2] = paper ? 225 : 31;
-        pixels.data[offset + 3] = 255;
-      }
-      context.putImageData(pixels, 0, 0);
+      drawLattice(context, pixels, snapshot);
       const label = fieldOn
         ? (target === 0 ? "Drawing field set to zero" : strength === target ? "Drawing field on" : "Adjusting drawing field")
-        : (strength === 0 ? "Drawing field off" : "Releasing drawing field");
+        : (strength === 0 ? "Press Start to reveal the portrait." : "Releasing drawing field");
       if (phase.textContent !== label) phase.textContent = label;
       strengthLabel.textContent = `Field ${strength.toFixed(2)}`;
       if (!ready) {
@@ -95,7 +99,7 @@ async function mount(figure) {
     };
     fieldButton.onclick = () => {
       enabled = !enabled;
-      fieldButton.textContent = enabled ? "Release field" : "Apply drawing field";
+      fieldButton.textContent = enabled ? "Stop" : "Start";
       send("field", { enabled });
     };
     playButton.onclick = () => {
@@ -104,7 +108,7 @@ async function mount(figure) {
     };
     resetButton.onclick = () => {
       enabled = false;
-      fieldButton.textContent = "Apply drawing field";
+      fieldButton.textContent = "Start";
       send("reset", { seed: config.seed });
     };
     for (const input of inputs) {

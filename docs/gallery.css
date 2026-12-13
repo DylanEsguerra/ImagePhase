@@ -82,6 +82,14 @@ h1 { font-size: clamp(3rem, 5.6vw, 5.3rem); letter-spacing: -.047em; }
   display: block; width: 100%; min-height: 2.5rem; padding: .2rem .35rem;
   border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: inherit;
 }
+.comparison-controls { margin-bottom: 1rem; }
+.comparison-controls .live-toolbar { align-items: center; }
+.comparison-controls select { min-height: 2.75rem; font: inherit; color: inherit; background: var(--paper); }
+.comparison-controls .live-phase { color: var(--secondary); margin-top: .4rem; }
+.comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison-grid figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .7rem; }
+.comparison-values { font-weight: 500; text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.comparison-fallback { margin-top: 1rem; }
 .settings { margin: .9rem 0 0; padding-block: .75rem; border-bottom: 1px solid var(--rule); color: var(--secondary); font-size: .95rem; }
 .settings summary { color: var(--accent); width: fit-content; cursor: pointer; font-weight: 650; }
 .settings dl { display: flex; flex-wrap: wrap; gap: .7rem 2rem; margin-bottom: .5rem; }
@@ -115,6 +123,9 @@ h1 { font-size: clamp(3rem, 5.6vw, 5.3rem); letter-spacing: -.047em; }
 .site-footer { padding-block: 1.05rem 2rem; border-top: 1px solid var(--rule); color: var(--secondary); }
 .detail { padding-block: clamp(2rem, 5vw, 4rem) 3rem; }
 .detail h1 { margin-block: .7rem .65rem; font-size: clamp(2.8rem, 7vw, 5.4rem); }
+.comparison-detail { max-width: clamp(31rem, 76svh, 43rem); padding-top: clamp(1.35rem, 3vw, 2.25rem); }
+.comparison-detail h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
+.comparison-wide { max-width: clamp(34rem, 100svh, 54rem); }
 .portrait-sources {
   display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; list-style: none;
   margin: 0 0 1.5rem; padding: 0; font-size: .95rem;
@@ -131,6 +142,9 @@ h1 { font-size: clamp(3rem, 5.6vw, 5.3rem); letter-spacing: -.047em; }
 @media (max-width: 44rem) {
   .wrap { width: calc(100% - 2rem); }
   .pair, .method { grid-template-columns: 1fr; }
+  .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .comparison-grid figure { display: flex; flex-direction: column; justify-content: flex-end; }
+  .comparison-grid figcaption { font-size: .7rem; letter-spacing: .05em; }
   .section-heading { padding-block: 1rem 1.2rem; }
   .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

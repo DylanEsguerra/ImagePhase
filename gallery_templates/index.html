@@ -8,7 +8,7 @@
   <section class="intro" aria-labelledby="intro-title">
     <h1 id="intro-title">Portraits in a <em>magnetic field</em></h1>
     {% if featured.live %}
-    <p class="deck">Watch islands of dark and light spins shift on their own. Apply the drawing field and see Robert May’s portrait emerge.</p>
+    <p class="deck">Watch islands of dark and light spins shift on their own. Press Start to see Robert May’s portrait emerge.</p>
     {% else %}
     <p class="deck">A field of random spins slowly takes the shape of an ink drawing. Play the simulation to watch Robert May’s portrait emerge.</p>
     {% endif %}
@@ -18,7 +18,7 @@
   <section class="featured" aria-labelledby="featured-title">
     <div class="section-heading">
       <h2 id="featured-title">{{ featured.name }}</h2>
-      <a class="text-link" href="./portraits/{{ featured.slug }}/">Open portrait <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="./portraits/{{ featured.slug }}/">{{ 'Compare three simulations' if featured.live else 'Open portrait' }} <span aria-hidden="true">↗</span></a>
     </div>
     {{ pair(featured, root) }}
     {{ settings(featured, root) }}
