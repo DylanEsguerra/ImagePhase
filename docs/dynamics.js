@@ -52,8 +52,12 @@ function mountPlot(section, paint) {
     paint(context, width, height);
   }
 
-  const observer = new ResizeObserver(render);
-  observer.observe(canvas);
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(render);
+    observer.observe(canvas);
+  } else {
+    window.addEventListener("resize", render);
+  }
   render();
   return render;
 }
@@ -83,6 +87,9 @@ function mountLorenz(section) {
   let index = 0;
   let previousTime;
   let frame = null;
+  let background;
+  let backgroundWidth;
+  let backgroundHeight;
 
   const render = mountPlot(section, (context, width, height) => {
     const plotWidth = Math.min(width - 46, (height - 40) * 1.65);
@@ -101,10 +108,16 @@ function mountLorenz(section) {
       context.lineTo(x(-22), top);
     });
 
-    // The faint full path gives context while the two shorter trails move.
-    stroke(context, "#d5ccbc", 0.8, () => {
-      for (let i = 0; i <= lastStep; i += 3) context.lineTo(x(a[i][0]), z(a[i][2]));
-    });
+    // The faint reference path only changes when the plot is resized.
+    if (width !== backgroundWidth || height !== backgroundHeight) {
+      background = new Path2D();
+      for (let i = 0; i <= lastStep; i += 3) background.lineTo(x(a[i][0]), z(a[i][2]));
+      backgroundWidth = width;
+      backgroundHeight = height;
+    }
+    context.strokeStyle = "#d5ccbc";
+    context.lineWidth = 0.8;
+    context.stroke(background);
 
     for (const [points, color, dash] of [[a, rust, []], [b, teal, [4, 3]]]) {
       context.setLineDash(dash);
@@ -127,7 +140,7 @@ function mountLorenz(section) {
     if (previousTime !== undefined) {
       // Speed up playback without changing the integration step. Cap
       // catch-up so returning to a background tab doesn't skip the reveal.
-      elapsed += Math.min(time - previousTime, 50) * 0.26;
+      elapsed += Math.min(time - previousTime, 100) * 0.26;
     }
     previousTime = time;
     index = Math.min(lastStep, Math.floor(elapsed));
