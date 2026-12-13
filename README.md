@@ -6,6 +6,14 @@ ImagePhase pairs Dylan Esguerra’s ink drawings with Ising simulations driven b
 
 From a fresh clone, serve the included gallery with `python3 -m http.server 8000 --directory docs` and visit [localhost:8000](http://localhost:8000/). Python 3 is all you need to view the included pages and media.
 
+### Live portraits
+
+Robert May and Richard Feynman share a 240 × 320 opening lattice sampled after 500 sweeps at zero field, with temperature 3.4 and coupling 1.5. **Apply drawing field** ramps up the ink and paper bias over 30 sweeps. **Release field** brings it back to zero. The spins keep evolving through both ramps. **Live simulation settings** lets you adjust temperature, coupling, field strength, update speed, and the seed used by **Restart**.
+
+The commented [browser worker](gallery_templates/live-worker.js) computes the local Metropolis flips. [gallery.py](gallery.py) builds the opening lattice and drawing field maps. After changing those settings or the source drawings, run `python gallery.py --live-assets` and `python gallery.py --site-only` in the gallery environment below.
+
+### Building the gallery
+
 To rebuild the media, use Python 3.12 and install the gallery dependencies. Install a current [FFmpeg build](https://ffmpeg.org/download.html) with the `libx264` encoder available on your `PATH`. Check with `ffmpeg -version` and `ffmpeg -h encoder=libx264`. Place the original JPEGs named in [portraits.json](portraits.json) at the repo root. The raw photos are local inputs. The published drawings are cleaned, metadata-free WebP exports.
 
 ```sh

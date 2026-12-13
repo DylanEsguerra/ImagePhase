@@ -15,9 +15,16 @@
       <figcaption>Original drawing</figcaption>
       <div class="plate drawing">{{ drawing(portrait, root) }}</div>
     </figure>
-    <figure>
+    <figure{% if portrait.live %} data-live-ising data-opening="{{ root }}assets/live-opening.bin" data-field="{{ assets }}live-field.bin"{% endif %}>
       <figcaption>Ising simulation</figcaption>
       <div class="plate simulation">
+        {% if portrait.live %}
+        <div class="live-screen" hidden>
+          <img src="{{ root }}assets/live-opening.webp" width="{{ portrait.live.width }}" height="{{ portrait.live.height }}" alt="">
+          <canvas width="{{ portrait.live.width }}" height="{{ portrait.live.height }}" role="img"
+                  aria-label="Live Ising lattice for {{ portrait.name }}. Dark and light cells represent opposite spins." hidden></canvas>
+        </div>
+        {% endif %}
         <video controls playsinline preload="none" poster="{{ assets }}initial.webp"
                width="{{ portrait.run.width * 4 }}" height="{{ portrait.run.height * 4 }}"
                aria-label="Ising simulation of {{ portrait.name }}, from random spins to the portrait"
@@ -27,13 +34,39 @@
         </video>
       </div>
       <p class="sr-only" id="{{ portrait.slug }}-motion">Random black and light cells form patches that grow into the shapes of the ink drawing.</p>
+      {% if portrait.live %}
+      <div class="live-panel" hidden>
+        <div class="live-toolbar">
+          <button type="button" class="field-button" disabled>Apply drawing field</button>
+          <button type="button" class="play-button" disabled>Pause</button>
+          <button type="button" class="reset-button" disabled>Restart</button>
+        </div>
+        <div class="live-status">
+          <span class="live-phase" role="status">Loading live simulation…</span>
+          <span class="live-strength" aria-hidden="true"></span>
+        </div>
+        <details class="settings live-settings">
+          <summary>Live simulation settings</summary>
+          <div class="live-inputs">
+            <label>Temperature <input name="temperature" type="number" min="0" max="12" step="0.1" value="{{ portrait.live.temperature }}"></label>
+            <label>Neighbor coupling <input name="coupling" type="number" min="0" max="5" step="0.1" value="{{ portrait.live.coupling }}"></label>
+            <label>Drawing field strength <input name="strength" type="number" min="0" max="8" step="0.1" value="2.2"></label>
+            <label>Sweeps per second <input name="speed" type="number" min="1" max="20" step="1" value="5"></label>
+            <label>Seed <input name="seed" type="number" min="0" max="4294967295" step="1" value="{{ portrait.live.seed }}"></label>
+          </div>
+          <p>Each sweep attempts one flip per site on average across the {{ portrait.live.width }} × {{ portrait.live.height }} lattice. Restart returns to the opening lattice and uses the selected seed for subsequent flips.</p>
+          <p><a href="{{ assets }}emergence.mp4">Watch the recorded simulation</a></p>
+        </details>
+      </div>
+      <script src="{{ root }}live.js" type="module"></script>
+      {% endif %}
     </figure>
   </div>
 {% endmacro %}
 
 {% macro settings(portrait, root) %}
   <details class="settings">
-    <summary>Simulation settings</summary>
+    <summary>{{ 'Recorded simulation settings' if portrait.live else 'Simulation settings' }}</summary>
     <dl>
       <div><dt>Lattice</dt><dd>{{ portrait.run.width }} × {{ portrait.run.height }}</dd></div>
       <div><dt>Temperature</dt><dd>{{ portrait.run.temperature }}</dd></div>
