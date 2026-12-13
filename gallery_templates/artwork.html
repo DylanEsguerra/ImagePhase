@@ -15,12 +15,12 @@
       <figcaption>Original drawing</figcaption>
       <div class="plate drawing">{{ drawing(portrait, root) }}</div>
     </figure>
-    <figure{% if portrait.live %} data-live-ising data-opening="{{ root }}assets/live-opening.bin" data-field="{{ assets }}live-field.bin"{% endif %}>
+    <figure{% if portrait.live %} data-live-ising data-opening="{{ root }}assets/{{ portrait.live.opening }}.bin" data-field="{{ assets }}live-field.bin"{% endif %}>
       <figcaption>Ising simulation</figcaption>
       <div class="plate simulation">
         {% if portrait.live %}
         <div class="live-screen" hidden>
-          <img src="{{ root }}assets/live-opening.webp" width="{{ portrait.live.width }}" height="{{ portrait.live.height }}" alt="">
+          <img src="{{ root }}assets/{{ portrait.live.opening }}.webp" width="{{ portrait.live.width }}" height="{{ portrait.live.height }}" alt="">
           <canvas width="{{ portrait.live.width }}" height="{{ portrait.live.height }}" role="img"
                   aria-label="Live Ising lattice for {{ portrait.name }}. Dark and light cells represent opposite spins." hidden></canvas>
         </div>

@@ -20,7 +20,6 @@ INK_RGB = (34, 33, 31)
 PAPER_RGB = (239, 235, 225)
 MOTION_FRAMES = 126
 HOLD_FRAMES = 24
-LIVE_PORTRAITS = {"robert-may", "richard-feynman"}
 LIVE_SIZE = (240, 320)
 LIVE_COUPLING = 1.5
 LIVE_TEMPERATURE = 3.4
@@ -86,10 +85,18 @@ def rasterize_field(drawing, size, threshold):
     )
 
 
+def portrait_size(portrait, size):
+    return size[::-1] if portrait.get("landscape") else size
+
+
+def live_opening_name(portrait):
+    return "live-opening-wide" if portrait.get("landscape") else "live-opening"
+
+
 def build_live_assets(output, portraits):
     width, height = LIVE_SIZE
-    # Both pilots open on the same sample of the zero-field model. Only the
-    # field maps differ, and the worker uses them when the visitor asks.
+    # Reuse one zero-field sample across all portraits. Transposing the lattice
+    # preserves its neighbor relationships and gives the wide drawings room.
     simulation = IsingSimulation.random(
         np.zeros((height, width)), LIVE_TEMPERATURE, seed=LIVE_SEED, coupling=LIVE_COUPLING
     )
@@ -97,23 +104,25 @@ def build_live_assets(output, portraits):
     opening = (simulation.snapshot() > 0).astype(np.uint8)
     assets = output / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    (assets / "live-opening.bin").write_bytes(opening.tobytes())
     palette = np.array([INK_RGB, PAPER_RGB], dtype=np.uint8)
+    (assets / "live-opening.bin").write_bytes(opening.tobytes())
     Image.fromarray(palette[opening]).save(assets / "live-opening.webp", lossless=True)
+    if any(portrait.get("landscape") for portrait in portraits):
+        wide = opening.T
+        (assets / "live-opening-wide.bin").write_bytes(wide.tobytes())
+        Image.fromarray(palette[wide]).save(assets / "live-opening-wide.webp", lossless=True)
     for portrait in portraits:
-        if portrait["slug"] not in LIVE_PORTRAITS:
-            continue
-        drawing = prepare_artwork(portrait, (960, 1280))
-        field = rasterize_field(drawing, LIVE_SIZE, portrait.get("threshold", 160))
+        drawing = prepare_artwork(portrait, portrait_size(portrait, (960, 1280)))
+        size = portrait_size(portrait, LIVE_SIZE)
+        field = rasterize_field(drawing, size, portrait.get("threshold", 160))
         destination = assets / portrait["slug"]
         destination.mkdir(parents=True, exist_ok=True)
         (destination / "live-field.bin").write_bytes((np.asarray(field) > 0).astype(np.uint8).tobytes())
 
 
 def render_portrait(portrait, output, args, encoder_path):
-    landscape = portrait.get("landscape", False)
-    size = (args.height, args.width) if landscape else (args.width, args.height)
-    display_size = (1280, 960) if landscape else (960, 1280)
+    size = portrait_size(portrait, (args.width, args.height))
+    display_size = portrait_size(portrait, (960, 1280))
     drawing = prepare_artwork(portrait, display_size)
     threshold = portrait.get("threshold", 160)
     field_image = rasterize_field(drawing, size, threshold)
@@ -165,13 +174,15 @@ def build_site(output, portraits):
         if not settings_file.is_file():
             raise FileNotFoundError(f"Render {portrait['slug']} before building the gallery.")
         portrait["run"] = json.loads(settings_file.read_text(encoding="utf-8"))
-        if portrait["slug"] in LIVE_PORTRAITS and all(path.is_file() for path in (
-            output / "assets" / "live-opening.bin",
-            output / "assets" / "live-opening.webp",
+        opening_name = live_opening_name(portrait)
+        if all(path.is_file() for path in (
+            output / "assets" / f"{opening_name}.bin",
+            output / "assets" / f"{opening_name}.webp",
             settings_file.with_name("live-field.bin"),
         )):
+            width, height = portrait_size(portrait, LIVE_SIZE)
             portrait["live"] = {
-                "width": LIVE_SIZE[0], "height": LIVE_SIZE[1], "coupling": LIVE_COUPLING,
+                "width": width, "height": height, "opening": opening_name, "coupling": LIVE_COUPLING,
                 "temperature": LIVE_TEMPERATURE, "seed": LIVE_SEED,
             }
     index = environment.get_template("index.html")
@@ -208,7 +219,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--media-only", action="store_true")
     mode.add_argument("--site-only", action="store_true")
-    mode.add_argument("--live-assets", action="store_true", help="Rebuild the two live pilots' lattices and field maps.")
+    mode.add_argument("--live-assets", action="store_true", help="Rebuild the shared opening and selected live field maps.")
     args = parser.parse_args()
     if min(args.width, args.height) < 2 or args.sweeps < 1:
         parser.error("Lattice dimensions must be at least 2 and sweep count must be positive.")
@@ -233,7 +244,7 @@ def main():
     else:
         selected = portraits
     if args.live_assets:
-        build_live_assets(args.output, portraits)
+        build_live_assets(args.output, selected)
         return
     if not args.site_only:
         # Use the installed encoder so FFmpeg can receive security updates
@@ -245,7 +256,7 @@ def main():
             render_portrait(portrait, args.output, args, encoder_path)
     if not args.media_only:
         if not args.site_only:
-            build_live_assets(args.output, portraits)
+            build_live_assets(args.output, selected)
         build_site(args.output, portraits)
 
 

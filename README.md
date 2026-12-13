@@ -8,7 +8,7 @@ From a fresh clone, serve the included gallery with `python3 -m http.server 8000
 
 ### Live portraits
 
-Robert May and Richard Feynman share a 240 × 320 opening lattice sampled after 500 sweeps at zero field, with temperature 3.4 and coupling 1.5. **Apply drawing field** ramps up the ink and paper bias over 30 sweeps. **Release field** brings it back to zero. The spins keep evolving through both ramps. **Live simulation settings** lets you adjust temperature, coupling, field strength, update speed, and the seed used by **Restart**.
+The collection shares a 240 × 320 opening lattice sampled after 500 sweeps at zero field, with temperature 3.4 and coupling 1.5. The landscape drawings use the same lattice transposed to 320 × 240. **Apply drawing field** ramps up the ink and paper bias over 30 sweeps. **Release field** brings it back to zero. The spins keep evolving through both ramps. **Live simulation settings** lets you adjust temperature, coupling, field strength, update speed, and the seed used by **Restart**.
 
 The commented [browser worker](gallery_templates/live-worker.js) computes the local Metropolis flips. [gallery.py](gallery.py) builds the opening lattice and drawing field maps. After changing those settings or the source drawings, run `python gallery.py --live-assets` and `python gallery.py --site-only` in the gallery environment below.
 
