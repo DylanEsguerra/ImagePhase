@@ -1,7 +1,7 @@
 {% macro drawing(portrait, root, lazy=false, decorative=false, sizes=none) %}
   {% set assets = root ~ 'assets/' ~ portrait.slug ~ '/' %}
-  {% set width = 1280 if portrait.landscape else 960 %}
-  {% set height = 960 if portrait.landscape else 1280 %}
+  {% set width = portrait.drawing_width %}
+  {% set height = portrait.drawing_height %}
   <img src="{{ assets }}drawing.webp"
        srcset="{{ assets }}drawing-small.webp {{ width // 2 }}w, {{ assets }}drawing.webp {{ width }}w"
        sizes="{% if sizes %}{{ sizes }}{% elif decorative %}(max-width: 36rem) 44vw, 32vw{% else %}(max-width: 44rem) 92vw, 46vw{% endif %}"

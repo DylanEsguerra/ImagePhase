@@ -1,6 +1,7 @@
 [
   {
     "slug": "robert-may", "name": "Robert May", "source": "RobertMay.jpeg",
+    "experiment": "logistic",
     "wikipedia": {"Robert May": "Robert_May,_Baron_May_of_Oxford"},
     "crop": [0.075, 0.053, 0.913, 0.924],
     "alt": "Ink portrait of Robert May with curly hair, a dark jacket, and his name handwritten at the lower right.",
@@ -13,7 +14,27 @@
     }
   },
   {
+    "slug": "claude-shannon", "name": "Claude Shannon", "source": "ClaudeShannon.jpeg",
+    "experiment": "repair",
+    "wikipedia": {"Claude Shannon": "Claude_Shannon"},
+    "crop": [0.125, 0.049, 0.817, 0.928],
+    "height_scale": 1.25,
+    "inset": 1.0,
+    "alt": "Shaded portrait of Claude Shannon in a dark suit, framed by finely hatched vertical panels.",
+    "bio": [
+      "Claude Shannon was the father of information theory and the author of what I’d call the most important master’s thesis of all time. In his 1948 paper “A Mathematical Theory of Communication,” written while he was at Bell Labs, he laid the foundation for understanding the theoretical limits of communication systems.",
+      "As someone who grew up taking wireless communication for granted, I went through life, as most people probably do, without associating something I interact with online, like a text message or a show on Netflix, with the physical world. Studying Claude Shannon’s work and information theory made me stop and think about how every digital message we send is an organized and delicate string of bits. Those bits travel through the world as physical signals, whether in copper wires or through the air, and those signals interact with the soup of atoms that makes up our world. Signals can weaken or pick up noise along the way, and the underlying goal of a communication system, to reproduce a message at the other end exactly or approximately, is harder than it sounds.",
+      "Most notably, he gave information a mathematical measure by connecting it to the reduction of uncertainty over a set of possible outcomes. Learning the result of a fair coin toss gives you one bit of information. His use of entropy to measure the average information content of a source helped build the framework of the field, and the theoretical limits he set on communication have been a north star to chase for years.",
+      "In addition to this work, his master’s thesis at MIT connected the well-studied field of Boolean algebra, where you can build complex expressions from simple yes-or-no statements, to the on-or-off states of electrical switches. This helped lay the groundwork for digital computers and unlocked an explosion in computational innovation. Shannon was born in Petoskey, Michigan, in 1916 and died in Medford, Massachusetts, in 2001."
+    ],
+    "bio_sources": {
+      "MIT obituary": "https://news.mit.edu/2001/shannon",
+      "Shannon’s 1948 paper": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"
+    }
+  },
+  {
     "slug": "edward-lorenz", "name": "Edward Lorenz", "source": "Lorenz.jpeg",
+    "experiment": "lorenz",
     "wikipedia": {"Edward Lorenz": "Edward_Lorenz"},
     "crop": [0.119, 0.024, 0.98, 0.97],
     "alt": "Ink portrait of Edward Lorenz with a small hand-drawn Lorenz attractor beside his name.",
@@ -28,6 +49,7 @@
   },
   {
     "slug": "geoffrey-west", "name": "Geoffrey West", "source": "GeoffreyWest.jpeg",
+    "experiment": "scaling",
     "wikipedia": {"Geoffrey West": "Geoffrey_West"},
     "crop": [0.047, 0.019, 0.904, 0.981],
     "alt": "Ink portrait of Geoffrey West with tousled hair, glasses, and a beard.",

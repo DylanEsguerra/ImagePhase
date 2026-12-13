@@ -38,7 +38,8 @@
           <li><a href="https://news.mit.edu/2008/obit-lorenz-0416">MIT obituary <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
-      <ul class="portrait-sources" aria-label="Biography links">
+      <ul class="portrait-sources" aria-label="Portrait links">
+        <li><a href="#experiment">Try the Lorenz attractor <span aria-hidden="true">↓</span></a></li>
         <li><a href="https://en.wikipedia.org/wiki/Edward_Lorenz">Edward Lorenz on Wikipedia <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
@@ -120,7 +121,27 @@
   </details>
   <p class="comparison-fallback"><a href="../../assets/edward-lorenz/emergence.mp4">Watch the recorded simulation</a></p>
 </section>
-<script src="../../comparison.js" type="module"></script>    <details class="settings">
+<script src="../../comparison.js" type="module"></script><section class="dynamics" id="experiment" data-lorenz aria-labelledby="experiment-title">
+  <h2 id="experiment-title">The Lorenz attractor</h2>
+  <p>Two trajectories start 0.001 apart along <i>x</i>. Play them together and watch when their paths separate.</p>
+  <div class="dynamics-controls" hidden>
+    <div class="dynamics-buttons">
+      <button type="button" class="dynamics-play">Play trajectories</button>
+      <button type="button" class="dynamics-reset">Reset</button>
+    </div>
+    <p class="dynamics-distance">Distance apart <span>0.001</span></p>
+  </div>
+  <figure class="dynamics-plot" hidden>
+    <canvas role="img" aria-label="The Lorenz attractor in the x-z plane with two trajectories"></canvas>
+    <figcaption class="dynamics-legend">
+      <span><i aria-hidden="true"></i>Trajectory A</span>
+      <span><i aria-hidden="true"></i>Trajectory B</span>
+    </figcaption>
+  </figure>
+  <p class="dynamics-source"><a href="https://journals.ametsoc.org/doi/10.1175/1520-0469(1963)020%3C0130%3ADNF%3E2.0.CO%3B2">Lorenz’s 1963 paper ↗</a></p>
+</section>
+<script src="../../dynamics.js" type="module"></script>
+    <details class="settings">
     <summary>Recorded simulation settings</summary>
     <dl>
       <div><dt>Lattice</dt><dd>240 × 320</dd></div>
@@ -139,7 +160,7 @@
   </details>
 
   <nav class="portrait-nav" aria-label="Browse portraits">
-<a href="../robert-may/">← Robert May</a><a class="next" href="../geoffrey-west/">Geoffrey West →</a>  </nav>
+<a href="../claude-shannon/">← Claude Shannon</a><a class="next" href="../geoffrey-west/">Geoffrey West →</a>  </nav>
 </main>
   <footer class="site-footer wrap">
     <span>Drawings &amp; simulations by Dylan Esguerra</span>

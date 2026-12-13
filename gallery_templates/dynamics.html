@@ -1,0 +1,89 @@
+{% if portrait.experiment == "logistic" %}
+<section class="dynamics" id="experiment" aria-labelledby="experiment-title">
+  <h2 id="experiment-title">Bifurcations in the logistic map</h2>
+  <p>Read from left to right. At a growth rate of 3, one stable population gives way to a cycle between two values. More splits follow, then bands of chaos interspersed with windows of regular cycles.</p>
+  <figure class="dynamics-plot bifurcation-plot">
+    <img src="{{ root }}logistic-bifurcation.webp" width="1320" height="790" loading="lazy"
+         alt="Population fraction versus growth rate from 2.7 to 4. A single branch splits into two, then four, followed by dense bands interrupted by narrow windows with distinct branches.">
+    <figcaption><i>x</i><sub>n+1</sub> = <i>rx</i><sub>n</sub>(1 − <i>x</i><sub>n</sub>). Each column plots 220 generations after discarding the first 1,800.</figcaption>
+  </figure>
+  <p class="dynamics-source"><a href="https://www.nature.com/articles/261459a0">May’s 1976 paper ↗</a></p>
+</section>
+{% elif portrait.experiment == "lorenz" %}
+<section class="dynamics" id="experiment" data-lorenz aria-labelledby="experiment-title">
+  <h2 id="experiment-title">The Lorenz attractor</h2>
+  <p>Two trajectories start 0.001 apart along <i>x</i>. Play them together and watch when their paths separate.</p>
+  <div class="dynamics-controls" hidden>
+    <div class="dynamics-buttons">
+      <button type="button" class="dynamics-play">Play trajectories</button>
+      <button type="button" class="dynamics-reset">Reset</button>
+    </div>
+    <p class="dynamics-distance">Distance apart <span>0.001</span></p>
+  </div>
+  <figure class="dynamics-plot" hidden>
+    <canvas role="img" aria-label="The Lorenz attractor in the x-z plane with two trajectories"></canvas>
+    <figcaption class="dynamics-legend">
+      <span><i aria-hidden="true"></i>Trajectory A</span>
+      <span><i aria-hidden="true"></i>Trajectory B</span>
+    </figcaption>
+  </figure>
+  <p class="dynamics-source"><a href="https://journals.ametsoc.org/doi/10.1175/1520-0469(1963)020%3C0130%3ADNF%3E2.0.CO%3B2">Lorenz’s 1963 paper ↗</a></p>
+</section>
+<script src="{{ root }}dynamics.js" type="module"></script>
+{% elif portrait.experiment == "scaling" %}
+<section class="dynamics" id="experiment" aria-labelledby="experiment-title">
+  <h2 id="experiment-title">Scaling laws</h2>
+  <div class="scaling-figures">
+    <img src="{{ root }}west-scaling.webp" width="1120" height="1040" loading="lazy"
+         alt="For a mammal with 16 times the body mass, the scaling laws predict eight times the total metabolic rate, half the heart rate, and twice the lifespan.">
+    <img src="{{ root }}west-branching.webp" width="1120" height="1000" loading="lazy"
+         alt="One broad vessel divides into progressively finer vessels, doubling from one to two, four, eight, and sixteen.">
+  </div>
+  <p class="dynamics-source"><a href="https://pubmed.ncbi.nlm.nih.gov/9082983/">West, Brown, and Enquist’s 1997 paper ↗</a></p>
+</section>
+{% elif portrait.experiment == "repair" and portrait.live %}
+<section class="dynamics" id="experiment" data-repair data-field="{{ root }}assets/{{ portrait.slug }}/live-field.bin"
+         aria-labelledby="experiment-title">
+  <h2 id="experiment-title">Repair a noisy portrait</h2>
+  <p>Send the black-and-white target from the Ising simulation through a noisy channel. Turn up the chance of a bit flip and see how much of the portrait you can recover.</p>
+  <div class="repair-layout">
+    <figure class="dynamics-plot live-screen repair-image" hidden>
+      <canvas width="{{ portrait.live.width }}" height="{{ portrait.live.height }}"
+              role="img" aria-labelledby="repair-caption"></canvas>
+      <figcaption id="repair-caption">Received portrait</figcaption>
+    </figure>
+    <div class="repair-controls">
+      <div class="repair-channel" hidden>
+        <label class="repair-noise" for="repair-noise">Chance of a bit flip <output for="repair-noise">2%</output></label>
+        <input type="range" id="repair-noise" min="0" max="20" step="1" value="2" aria-valuetext="2 percent">
+        <dl class="repair-rates">
+          <div><dt>Shannon capacity</dt><dd class="repair-capacity"></dd></div>
+          <div><dt>Hamming(7,4) rate</dt><dd class="repair-code-rate"></dd></div>
+        </dl>
+        <p>Both rates are in information bits per transmitted bit. Shannon’s capacity gives the limit for reliable communication with long codes. Here Hamming works in seven-bit blocks.</p>
+      </div>
+      <p class="repair-status" role="status">Loading transmission…</p>
+      <div class="live-toolbar"><button type="button" class="field-button" hidden>Repair portrait</button></div>
+      <details class="settings repair-example" hidden>
+        <summary>How was a pixel repaired?</summary>
+        <p>Richard Hamming’s code adds three check bits for every four image bits. Each check asks whether its group contains an even number of ones.</p>
+        <p class="repair-location"></p>
+        <table class="repair-bits" aria-label="Received and repaired values for seven transmitted bit positions">
+          <thead>
+            <tr><th scope="col">Position</th>{% for position in range(1, 8) %}<th scope="col">{{ position }}</th>{% endfor %}</tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Received</th>{% for position in range(7) %}<td></td>{% endfor %}</tr>
+            <tr><th scope="row">Repaired</th>{% for position in range(7) %}<td></td>{% endfor %}</tr>
+          </tbody>
+        </table>
+        <ul class="repair-checks"></ul>
+        <p class="repair-explanation"></p>
+        <p>One flipped bit in a block can be corrected. Multiple flips in the same block can leave pixels wrong.</p>
+      </details>
+      <p class="dynamics-source"><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon’s 1948 paper ↗</a> · <a href="https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf">Hamming’s 1950 paper ↗</a></p>
+    </div>
+  </div>
+</section>
+<script src="{{ root }}repair.js" type="module"></script>
+{% endif %}

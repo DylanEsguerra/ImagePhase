@@ -37,7 +37,8 @@
           <li><a href="https://www.nature.com/articles/261459a0">May’s 1976 paper <span aria-hidden="true">↗</span></a></li>
         </ul>
       </section>
-      <ul class="portrait-sources" aria-label="Biography links">
+      <ul class="portrait-sources" aria-label="Portrait links">
+        <li><a href="#experiment">See the bifurcation diagram <span aria-hidden="true">↓</span></a></li>
         <li><a href="https://en.wikipedia.org/wiki/Robert_May,_Baron_May_of_Oxford">Robert May on Wikipedia <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
@@ -119,7 +120,17 @@
   </details>
   <p class="comparison-fallback"><a href="../../assets/robert-may/emergence.mp4">Watch the recorded simulation</a></p>
 </section>
-<script src="../../comparison.js" type="module"></script>    <details class="settings">
+<script src="../../comparison.js" type="module"></script><section class="dynamics" id="experiment" aria-labelledby="experiment-title">
+  <h2 id="experiment-title">Bifurcations in the logistic map</h2>
+  <p>Read from left to right. At a growth rate of 3, one stable population gives way to a cycle between two values. More splits follow, then bands of chaos interspersed with windows of regular cycles.</p>
+  <figure class="dynamics-plot bifurcation-plot">
+    <img src="../../logistic-bifurcation.webp" width="1320" height="790" loading="lazy"
+         alt="Population fraction versus growth rate from 2.7 to 4. A single branch splits into two, then four, followed by dense bands interrupted by narrow windows with distinct branches.">
+    <figcaption><i>x</i><sub>n+1</sub> = <i>rx</i><sub>n</sub>(1 − <i>x</i><sub>n</sub>). Each column plots 220 generations after discarding the first 1,800.</figcaption>
+  </figure>
+  <p class="dynamics-source"><a href="https://www.nature.com/articles/261459a0">May’s 1976 paper ↗</a></p>
+</section>
+    <details class="settings">
     <summary>Recorded simulation settings</summary>
     <dl>
       <div><dt>Lattice</dt><dd>240 × 320</dd></div>
@@ -138,7 +149,7 @@
   </details>
 
   <nav class="portrait-nav" aria-label="Browse portraits">
-<a class="next" href="../edward-lorenz/">Edward Lorenz →</a>  </nav>
+<a class="next" href="../claude-shannon/">Claude Shannon →</a>  </nav>
 </main>
   <footer class="site-footer wrap">
     <span>Drawings &amp; simulations by Dylan Esguerra</span>

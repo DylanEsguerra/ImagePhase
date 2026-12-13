@@ -42,7 +42,7 @@ def prepare_artwork(portrait, size):
     pixels = np.asarray(gray, dtype=np.float32)
     correction = np.maximum(lighting, 140)
     normalized = Image.fromarray(np.uint8(np.clip(pixels * PAPER / correction, 0, 255)))
-    inset = tuple(round(edge * 0.975) for edge in size)
+    inset = tuple(round(edge * portrait.get("inset", 0.975)) for edge in size)
     scaled = ImageOps.contain(normalized, inset, Image.Resampling.LANCZOS)
     # A fresh canvas deliberately discards all camera metadata.
     drawing = Image.new("L", size, PAPER)
@@ -86,34 +86,48 @@ def rasterize_field(drawing, size, threshold):
 
 
 def portrait_size(portrait, size):
+    width, height = size
+    size = (width, max(2, round(height * portrait.get("height_scale", 1))))
     return size[::-1] if portrait.get("landscape") else size
 
 
 def live_opening_name(portrait):
+    if portrait.get("height_scale", 1) != 1:
+        width, height = portrait_size(portrait, LIVE_SIZE)
+        return f"live-opening-{width}x{height}"
     return "live-opening-wide" if portrait.get("landscape") else "live-opening"
 
 
-def build_live_assets(output, portraits):
-    width, height = LIVE_SIZE
-    # Reuse one zero-field sample across all portraits. Transposing the lattice
-    # preserves its neighbor relationships and gives the wide drawings room.
+def warm_opening(size):
+    width, height = size
     simulation = IsingSimulation.random(
         np.zeros((height, width)), LIVE_TEMPERATURE, seed=LIVE_SEED, coupling=LIVE_COUPLING
     )
     simulation.advance(LIVE_WARMUP_SWEEPS * width * height)
-    opening = (simulation.snapshot() > 0).astype(np.uint8)
+    return (simulation.snapshot() > 0).astype(np.uint8)
+
+
+def build_live_assets(output, portraits):
     assets = output / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     palette = np.array([INK_RGB, PAPER_RGB], dtype=np.uint8)
-    (assets / "live-opening.bin").write_bytes(opening.tobytes())
-    Image.fromarray(palette[opening]).save(assets / "live-opening.webp", lossless=True)
-    if any(portrait.get("landscape") for portrait in portraits):
-        wide = opening.T
-        (assets / "live-opening-wide.bin").write_bytes(wide.tobytes())
-        Image.fromarray(palette[wide]).save(assets / "live-opening-wide.webp", lossless=True)
+    openings = {}
+    written = set()
     for portrait in portraits:
-        drawing = prepare_artwork(portrait, portrait_size(portrait, (960, 1280)))
         size = portrait_size(portrait, LIVE_SIZE)
+        name = live_opening_name(portrait)
+        if name not in written:
+            # Transpose the standard opening for wide drawings, preserving the
+            # wrapped neighbor relationships. Other sizes get a matching lattice.
+            transposed = name == "live-opening-wide"
+            warm_size = LIVE_SIZE if transposed else size
+            if warm_size not in openings:
+                openings[warm_size] = warm_opening(warm_size)
+            opening = openings[warm_size].T if transposed else openings[warm_size]
+            (assets / f"{name}.bin").write_bytes(opening.tobytes())
+            Image.fromarray(palette[opening]).save(assets / f"{name}.webp", lossless=True)
+            written.add(name)
+        drawing = prepare_artwork(portrait, portrait_size(portrait, (960, 1280)))
         field = rasterize_field(drawing, size, portrait.get("threshold", 160))
         destination = assets / portrait["slug"]
         destination.mkdir(parents=True, exist_ok=True)
@@ -170,6 +184,7 @@ def build_site(output, portraits):
         lstrip_blocks=True,
     )
     for portrait in portraits:
+        portrait["drawing_width"], portrait["drawing_height"] = portrait_size(portrait, (960, 1280))
         settings_file = output / "assets" / portrait["slug"] / "run.json"
         if not settings_file.is_file():
             raise FileNotFoundError(f"Render {portrait['slug']} before building the gallery.")
@@ -198,7 +213,10 @@ def build_site(output, portraits):
         )
         (destination / "index.html").write_text(page, encoding="utf-8")
     (output / ".nojekyll").touch()
-    for name in ("gallery.css", "live.js", "live-worker.js", "comparison.js"):
+    for name in (
+        "gallery.css", "live.js", "live-worker.js", "comparison.js", "dynamics.js", "repair.js",
+        "logistic-bifurcation.webp", "west-scaling.webp", "west-branching.webp",
+    ):
         shutil.copyfile(ROOT / "gallery_templates" / name, output / name)
 
 

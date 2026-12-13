@@ -27,7 +27,16 @@
         {% endif %}
       </section>
       {% endif %}
-      <ul class="portrait-sources" aria-label="Biography links">
+      <ul class="portrait-sources" aria-label="{{ 'Portrait links' if portrait.experiment else 'Biography links' }}">
+        {% if portrait.experiment == "logistic" %}
+        <li><a href="#experiment">See the bifurcation diagram <span aria-hidden="true">↓</span></a></li>
+        {% elif portrait.experiment == "lorenz" %}
+        <li><a href="#experiment">Try the Lorenz attractor <span aria-hidden="true">↓</span></a></li>
+        {% elif portrait.experiment == "scaling" %}
+        <li><a href="#experiment">See the scaling figures <span aria-hidden="true">↓</span></a></li>
+        {% elif portrait.experiment == "repair" and portrait.live %}
+        <li><a href="#experiment">Repair a noisy portrait <span aria-hidden="true">↓</span></a></li>
+        {% endif %}
         {% for name, article in portrait.wikipedia.items() %}
         <li><a href="https://en.wikipedia.org/wiki/{{ article }}">{{ name }} on Wikipedia <span aria-hidden="true">↗</span></a></li>
         {% endfor %}
@@ -38,6 +47,9 @@
   {% include "comparison.html" %}
   {% else %}
   {{ pair(portrait, root) }}
+  {% endif %}
+  {% if portrait.experiment %}
+  {% include "dynamics.html" %}
   {% endif %}
   {{ settings(portrait, root) }}
   <nav class="portrait-nav" aria-label="Browse portraits">

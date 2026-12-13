@@ -36,11 +36,23 @@ async function mount(comparison) {
   let fieldOn = false;
   let strength = Number(strengthInput.defaultValue);
   let speed = Number(speedInput.defaultValue);
-  let timer;
+  let timer = null;
   let failed = false;
 
   function updatePlayback() {
     playButton.textContent = paused ? "Resume" : "Pause";
+    const running = visible && !paused && !document.hidden && !failed;
+    if (running === (timer !== null)) return;
+    if (running) {
+      // Twenty batches make one sweep. At 50 ms per tick, speed batches
+      // per tick aim for speed sweeps per second.
+      timer = setInterval(() => {
+        if (pending === 0) groupRequest("step", () => ({ count: speed }));
+      }, 50);
+    } else {
+      clearInterval(timer);
+      timer = null;
+    }
   }
 
   function updateStatus(message) {
@@ -49,8 +61,9 @@ async function mount(comparison) {
 
   function fallback() {
     failed = true;
-    clearInterval(timer);
+    updatePlayback();
     observer.disconnect();
+    document.removeEventListener("visibilitychange", updatePlayback);
     motion.removeEventListener("change", motionChanged);
     for (const { worker, canvas, poster } of panels) {
       worker.terminate();
@@ -60,7 +73,10 @@ async function mount(comparison) {
     controls.hidden = settings.hidden = true;
   }
 
-  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
+  });
   function motionChanged(event) {
     if (event.matches) {
       paused = true;
@@ -159,16 +175,10 @@ async function mount(comparison) {
       speed = speedInput.valueAsNumber;
     };
     updatePlayback();
-    observer.observe(comparison.querySelector(".comparison-grid"));
-    motion.addEventListener("change", motionChanged);
     groupRequest("init", index => ({ width, height, opening, field, config: configure(index) }));
-    // Each batch is 1/20 of a sweep on both lattice sizes. A 50 ms
-    // interval with N batches therefore aims for N sweeps per second.
-    timer = setInterval(() => {
-      if (visible && !paused && !document.hidden && pending === 0) {
-        groupRequest("step", () => ({ count: speed }));
-      }
-    }, 50);
+    document.addEventListener("visibilitychange", updatePlayback);
+    motion.addEventListener("change", motionChanged);
+    observer.observe(comparison.querySelector(".comparison-grid"));
   } catch {
     fallback();
   }
