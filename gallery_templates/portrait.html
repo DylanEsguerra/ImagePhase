@@ -1,15 +1,39 @@
 {% extends "base.html" %}
-{% from "artwork.html" import pair, settings %}
+{% from "artwork.html" import drawing, pair, settings %}
 {% block title %}{{ portrait.name }} · ImagePhase{% endblock %}
 {% block content %}
-<main id="main" class="wrap detail{% if portrait.live %} comparison-detail{% if portrait.landscape %} comparison-wide{% endif %}{% endif %}">
+<main id="main" class="wrap detail{% if portrait.live %} comparison-detail{% endif %}">
   <a class="text-link" href="{{ root }}#portraits"><span aria-hidden="true">←</span> All portraits</a>
-  <h1>{{ portrait.name }}</h1>
-  <ul class="portrait-sources" aria-label="Wikipedia biographies">
-    {% for name, article in portrait.wikipedia.items() %}
-    <li><a href="https://en.wikipedia.org/wiki/{{ article }}">{{ name }} on Wikipedia <span aria-hidden="true">↗</span></a></li>
-    {% endfor %}
-  </ul>
+  <header class="portrait-heading">
+    {% if portrait.live %}
+    <figure class="portrait-original">
+      <div class="plate drawing">{{ drawing(portrait, root, sizes="(max-width: 44rem) calc(100vw - 2rem), (max-width: 68rem) 38vw, 25rem") }}</div>
+      <figcaption>Original drawing</figcaption>
+    </figure>
+    {% endif %}
+    <div class="portrait-title">
+      <h1>{{ portrait.name }}</h1>
+      {% if portrait.bio %}
+      <section class="portrait-bio" id="biography" aria-label="Biography">
+        {% for paragraph in portrait.bio %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+        {% if portrait.bio_sources %}
+        <ul class="bio-sources" aria-label="Biography sources">
+          {% for label, url in portrait.bio_sources.items() %}
+          <li><a href="{{ url }}">{{ label }} <span aria-hidden="true">↗</span></a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </section>
+      {% endif %}
+      <ul class="portrait-sources" aria-label="Biography links">
+        {% for name, article in portrait.wikipedia.items() %}
+        <li><a href="https://en.wikipedia.org/wiki/{{ article }}">{{ name }} on Wikipedia <span aria-hidden="true">↗</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </header>
   {% if portrait.live %}
   {% include "comparison.html" %}
   {% else %}

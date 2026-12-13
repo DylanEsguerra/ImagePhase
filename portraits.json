@@ -3,7 +3,44 @@
     "slug": "robert-may", "name": "Robert May", "source": "RobertMay.jpeg",
     "wikipedia": {"Robert May": "Robert_May,_Baron_May_of_Oxford"},
     "crop": [0.075, 0.053, 0.913, 0.924],
-    "alt": "Ink portrait of Robert May with curly hair, a dark jacket, and his name handwritten at the lower right."
+    "alt": "Ink portrait of Robert May with curly hair, a dark jacket, and his name handwritten at the lower right.",
+    "bio": [
+      "Robert May was a pioneer in population biology whose work with mathematical models helped lay the foundations of theoretical ecology. He was born in Sydney, Australia, in 1936 and died in Oxford, England, in 2020. I became most familiar with his work when I was in a mathematical ecology lab at UCSC. We used the logistic map, which May popularized, extensively as a case study in how simple models can display complex behavior."
+    ],
+    "bio_sources": {
+      "Biographical reference": "https://mathshistory.st-andrews.ac.uk/Biographies/May_Robert/",
+      "May’s 1976 paper": "https://www.nature.com/articles/261459a0"
+    }
+  },
+  {
+    "slug": "edward-lorenz", "name": "Edward Lorenz", "source": "Lorenz.jpeg",
+    "wikipedia": {"Edward Lorenz": "Edward_Lorenz"},
+    "crop": [0.119, 0.024, 0.98, 0.97],
+    "alt": "Ink portrait of Edward Lorenz with a small hand-drawn Lorenz attractor beside his name.",
+    "bio": [
+      "Edward Lorenz played a crucial role in the discovery of chaos theory. One could say he did so by accident. The conventional wisdom when working with computers is that reproducibility should be easy, even a given. But when Lorenz restarted a weather simulation using rounded values from a previous run, that tiny change in the initial conditions led to wildly different results. His discovery was groundbreaking and revealed a fundamental and fascinating truth about our world. Determinism does not mean predictability.",
+      "Lorenz was born in West Hartford, Connecticut, in 1917 and died in Cambridge, Massachusetts, in 2008."
+    ],
+    "bio_sources": {
+      "Account of the experiment": "https://www.nature.com/articles/ngeo211",
+      "MIT obituary": "https://news.mit.edu/2008/obit-lorenz-0416"
+    }
+  },
+  {
+    "slug": "geoffrey-west", "name": "Geoffrey West", "source": "GeoffreyWest.jpeg",
+    "wikipedia": {"Geoffrey West": "Geoffrey_West"},
+    "crop": [0.047, 0.019, 0.904, 0.981],
+    "alt": "Ink portrait of Geoffrey West with tousled hair, glasses, and a beard.",
+    "bio": [
+      "Geoffrey West, born in Taunton, Somerset, England, in 1940, is a leader in complex systems science. He has made major contributions to the study of scaling laws in biology and, more recently, in social systems like cities. I came across his work as an undergraduate during a research experience at the Santa Fe Institute.",
+      "Alongside James Brown and Brian Enquist, West proposed a common explanation for the three-quarter-power law linking metabolic rate to body mass and for other patterns that scale in quarter powers. For example, mammalian lifespan tends to increase with body mass to the one-quarter power, while heart rate tends to decrease with body mass to the negative one-quarter power. These simple-sounding rules rest on a complex theory of how fractal branching in networks like our blood vessels can give rise to those scaling exponents. The breadth of the applications, across different domains and scales, is a beautiful showcase of how and where complexity science can be applied."
+    ],
+    "bio_sources": {
+      "Santa Fe Institute profile": "https://www.santafe.edu/people/profile/geoffrey-west",
+      "West’s CV": "https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/people/resumes/West_CV_2015.pdf#page=2",
+      "Original scaling paper": "https://pubmed.ncbi.nlm.nih.gov/9082983/",
+      "Quarter-power scaling examples": "https://journals.biologists.com/jeb/article-pdf/208/9/1575/1254728/1575.pdf#page=1"
+    }
   },
   {
     "slug": "richard-feynman", "name": "Richard Feynman", "source": "Feynman.jpeg",
@@ -24,12 +61,6 @@
     "alt": "Ink portrait of Geoffrey Hinton with parted hair and one half of his face in shadow."
   },
   {
-    "slug": "geoffrey-west", "name": "Geoffrey West", "source": "GeoffreyWest.jpeg",
-    "wikipedia": {"Geoffrey West": "Geoffrey_West"},
-    "crop": [0.047, 0.019, 0.904, 0.981],
-    "alt": "Ink portrait of Geoffrey West with tousled hair, glasses, and a beard."
-  },
-  {
     "slug": "grace-hopper", "name": "Grace Hopper", "source": "GraceHopper.jpeg",
     "wikipedia": {"Grace Hopper": "Grace_Hopper"},
     "crop": [0.038, 0.025, 0.953, 0.965],
@@ -46,12 +77,6 @@
     "wikipedia": {"John von Neumann": "John_von_Neumann"},
     "crop": [0.023, 0.022, 0.98, 0.974],
     "alt": "Ink portrait of John von Neumann in a tie, with dark brush strokes around his face and suit."
-  },
-  {
-    "slug": "edward-lorenz", "name": "Edward Lorenz", "source": "Lorenz.jpeg",
-    "wikipedia": {"Edward Lorenz": "Edward_Lorenz"},
-    "crop": [0.119, 0.024, 0.98, 0.97],
-    "alt": "Ink portrait of Edward Lorenz with a small hand-drawn Lorenz attractor beside his name."
   },
   {
     "slug": "watson-crick", "name": "James Watson & Francis Crick", "source": "WatsonKrick.jpeg",

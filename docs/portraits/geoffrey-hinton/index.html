@@ -19,10 +19,22 @@
   </header>
 <main id="main" class="wrap detail comparison-detail">
   <a class="text-link" href="../../#portraits"><span aria-hidden="true">←</span> All portraits</a>
-  <h1>Geoffrey Hinton</h1>
-  <ul class="portrait-sources" aria-label="Wikipedia biographies">
-    <li><a href="https://en.wikipedia.org/wiki/Geoffrey_Hinton">Geoffrey Hinton on Wikipedia <span aria-hidden="true">↗</span></a></li>
-  </ul>
+  <header class="portrait-heading">
+    <figure class="portrait-original">
+      <div class="plate drawing">  <img src="../../assets/geoffrey-hinton/drawing.webp"
+       srcset="../../assets/geoffrey-hinton/drawing-small.webp 480w, ../../assets/geoffrey-hinton/drawing.webp 960w"
+       sizes="(max-width: 44rem) calc(100vw - 2rem), (max-width: 68rem) 38vw, 25rem"
+       width="960" height="1280" alt="Ink portrait of Geoffrey Hinton with parted hair and one half of his face in shadow.">
+</div>
+      <figcaption>Original drawing</figcaption>
+    </figure>
+    <div class="portrait-title">
+      <h1>Geoffrey Hinton</h1>
+      <ul class="portrait-sources" aria-label="Biography links">
+        <li><a href="https://en.wikipedia.org/wiki/Geoffrey_Hinton">Geoffrey Hinton on Wikipedia <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </header>
 <section class="comparison" data-comparison
          data-opening="../../assets/live-opening.bin"
          data-field="../../assets/geoffrey-hinton/live-field.bin" data-seed="42"
@@ -40,58 +52,64 @@
       </label>
     </div>
     <p class="live-phase" role="status">Press Start to reveal the portrait.</p>
-    <details class="settings">
-      <summary>Simulation settings</summary>
-      <div class="live-inputs">
-        <label>Drawing field strength <input type="number" name="strength" min="0" max="8" step="0.1" value="2.2"></label>
-        <label>Sweeps per second <input type="number" name="speed" min="1" max="20" step="1" value="5"></label>
-      </div>
-      <p>All three lattices start with the same spins and get the same proposed flips and random draws. Changing the comparison restarts all three.</p>
-    </details>
   </div>
-  <div class="pair comparison-grid">
-    <figure>
-      <figcaption>Original drawing</figcaption>
-      <div class="plate drawing">  <img src="../../assets/geoffrey-hinton/drawing.webp"
-       srcset="../../assets/geoffrey-hinton/drawing-small.webp 480w, ../../assets/geoffrey-hinton/drawing.webp 960w"
-       sizes="(max-width: 44rem) 92vw, 46vw"
-       width="960" height="1280" alt="Ink portrait of Geoffrey Hinton with parted hair and one half of his face in shadow.">
-</div>
-    </figure>
-    <figure class="comparison-lattice">
-      <figcaption><span class="comparison-label">Lower temperature</span>
-        <span class="comparison-values">T = 2.8 · J = 1.5</span>
-      </figcaption>
-      <div class="plate live-screen">
-        <img src="../../assets/live-opening.webp"
-             width="240" height="320" alt="Opening spin lattice">
-        <canvas width="240" height="320"
-                role="img" aria-label="Lower temperature" hidden></canvas>
+  <fieldset class="comparison-views">
+    <legend class="sr-only">Select a simulation view</legend>
+    <div class="comparison-view-layout">
+      <input class="comparison-view" type="radio" name="simulation-view" id="simulation-view-1"
+             aria-controls="comparison-lattice-1">
+      <label for="simulation-view-1">Lower</label>
+      <input class="comparison-view" type="radio" name="simulation-view" id="simulation-view-2"
+             aria-controls="comparison-lattice-2" checked>
+      <label for="simulation-view-2">Near critical</label>
+      <input class="comparison-view" type="radio" name="simulation-view" id="simulation-view-3"
+             aria-controls="comparison-lattice-3">
+      <label for="simulation-view-3">Higher</label>
+      <div class="pair comparison-grid">
+        <figure class="comparison-lattice" id="comparison-lattice-1">
+          <figcaption><span class="comparison-label">Lower temperature</span>
+            <span class="comparison-values">T = 2.8 · J = 1.5</span>
+          </figcaption>
+          <div class="plate live-screen">
+            <img src="../../assets/live-opening.webp"
+                 width="240" height="320" alt="Opening spin lattice">
+            <canvas width="240" height="320"
+                    role="img" aria-label="Lower temperature" hidden></canvas>
+          </div>
+        </figure>
+        <figure class="comparison-lattice" id="comparison-lattice-2">
+          <figcaption><span class="comparison-label">Near the critical point</span>
+            <span class="comparison-values">T = 3.4 · J = 1.5</span>
+          </figcaption>
+          <div class="plate live-screen">
+            <img src="../../assets/live-opening.webp"
+                 width="240" height="320" alt="Opening spin lattice">
+            <canvas width="240" height="320"
+                    role="img" aria-label="Near the critical point" hidden></canvas>
+          </div>
+        </figure>
+        <figure class="comparison-lattice" id="comparison-lattice-3">
+          <figcaption><span class="comparison-label">Higher temperature</span>
+            <span class="comparison-values">T = 4.3 · J = 1.5</span>
+          </figcaption>
+          <div class="plate live-screen">
+            <img src="../../assets/live-opening.webp"
+                 width="240" height="320" alt="Opening spin lattice">
+            <canvas width="240" height="320"
+                    role="img" aria-label="Higher temperature" hidden></canvas>
+          </div>
+        </figure>
       </div>
-    </figure>
-    <figure class="comparison-lattice">
-      <figcaption><span class="comparison-label">Near the critical point</span>
-        <span class="comparison-values">T = 3.4 · J = 1.5</span>
-      </figcaption>
-      <div class="plate live-screen">
-        <img src="../../assets/live-opening.webp"
-             width="240" height="320" alt="Opening spin lattice">
-        <canvas width="240" height="320"
-                role="img" aria-label="Near the critical point" hidden></canvas>
-      </div>
-    </figure>
-    <figure class="comparison-lattice">
-      <figcaption><span class="comparison-label">Higher temperature</span>
-        <span class="comparison-values">T = 4.3 · J = 1.5</span>
-      </figcaption>
-      <div class="plate live-screen">
-        <img src="../../assets/live-opening.webp"
-             width="240" height="320" alt="Opening spin lattice">
-        <canvas width="240" height="320"
-                role="img" aria-label="Higher temperature" hidden></canvas>
-      </div>
-    </figure>
-  </div>
+    </div>
+  </fieldset>
+  <details class="settings comparison-settings" hidden>
+    <summary>Simulation settings</summary>
+    <div class="live-inputs">
+      <label>Drawing field strength <input type="number" name="strength" min="0" max="8" step="0.1" value="2.2"></label>
+      <label>Sweeps per second <input type="number" name="speed" min="1" max="20" step="1" value="5"></label>
+    </div>
+    <p>All three lattices start with the same spins and get the same proposed flips and random draws. Changing the comparison restarts all three.</p>
+  </details>
   <p class="comparison-fallback"><a href="../../assets/geoffrey-hinton/emergence.mp4">Watch the recorded simulation</a></p>
 </section>
 <script src="../../comparison.js" type="module"></script>    <details class="settings">
@@ -113,7 +131,7 @@
   </details>
 
   <nav class="portrait-nav" aria-label="Browse portraits">
-<a href="../david-baker/">← David Baker</a><a class="next" href="../geoffrey-west/">Geoffrey West →</a>  </nav>
+<a href="../david-baker/">← David Baker</a><a class="next" href="../grace-hopper/">Grace Hopper →</a>  </nav>
 </main>
   <footer class="site-footer wrap">
     <span>Drawings &amp; simulations by Dylan Esguerra</span>

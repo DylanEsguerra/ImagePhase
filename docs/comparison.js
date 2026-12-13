@@ -2,27 +2,29 @@ import { drawLattice, readLattice } from "./live.js";
 
 const experiments = {
   temperature: [
-    ["Lower temperature", 2.8, 1.5],
-    ["Near the critical point", 3.4, 1.5],
-    ["Higher temperature", 4.3, 1.5],
+    ["Lower temperature", 2.8, 1.5, "Lower"],
+    ["Near the critical point", 3.4, 1.5, "Near critical"],
+    ["Higher temperature", 4.3, 1.5, "Higher"],
   ],
   coupling: [
-    ["Stronger coupling", 3.4, 2.2],
-    ["Near the critical point", 3.4, 1.5],
-    ["Weaker coupling", 3.4, 0.8],
+    ["Stronger coupling", 3.4, 2.2, "Stronger"],
+    ["Near the critical point", 3.4, 1.5, "Near critical"],
+    ["Weaker coupling", 3.4, 0.8, "Weaker"],
   ],
 };
 
 async function mount(comparison) {
   if (!window.Worker || !window.IntersectionObserver) return;
   const figures = [...comparison.querySelectorAll(".comparison-lattice")];
+  const viewLabels = [...comparison.querySelectorAll(".comparison-view + label")];
   const controls = comparison.querySelector(".comparison-controls");
+  const settings = comparison.querySelector(".comparison-settings");
   const fieldButton = controls.querySelector(".field-button");
   const playButton = controls.querySelector(".play-button");
   const resetButton = controls.querySelector(".reset-button");
   const experiment = controls.querySelector("[name=experiment]");
-  const strengthInput = controls.querySelector("[name=strength]");
-  const speedInput = controls.querySelector("[name=speed]");
+  const strengthInput = settings.querySelector("[name=strength]");
+  const speedInput = settings.querySelector("[name=speed]");
   const status = controls.querySelector(".live-phase");
   const seed = Number(comparison.dataset.seed);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -55,7 +57,7 @@ async function mount(comparison) {
       canvas.hidden = true;
       poster.hidden = false;
     }
-    controls.hidden = true;
+    controls.hidden = settings.hidden = true;
   }
 
   const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
@@ -89,14 +91,15 @@ async function mount(comparison) {
     } else {
       updateStatus(current === 0 ? "Press Start to reveal the portrait." : "Releasing drawing field");
     }
-    controls.hidden = false;
+    controls.hidden = settings.hidden = false;
   }
 
   function configure(index) {
-    const [label, temperature, coupling] = experiments[experiment.value][index];
+    const [label, temperature, coupling, viewLabel] = experiments[experiment.value][index];
     const { figure, canvas } = panels[index];
     figure.querySelector(".comparison-label").textContent = label;
     figure.querySelector(".comparison-values").textContent = `T = ${temperature} · J = ${coupling}`;
+    viewLabels[index].textContent = viewLabel;
     canvas.setAttribute("aria-label", `Spin lattice, ${label.toLowerCase()}, temperature ${temperature}, coupling ${coupling}`);
     return { temperature, coupling, seed, strength };
   }
